@@ -32,7 +32,8 @@
       <excludeFolder url="file://$MODULE_DIR$/data-in-plus" />
       <excludeFolder url="file://$MODULE_DIR$/data-out-tweaked" />
       <excludeFolder url="file://$MODULE_DIR$/data-out-plus" />
-      <excludeFolder url="file://$MODULE_DIR$/data-pr" />
+      <excludeFolder url="file://$MODULE_DIR$/data-pr_adv" />
+      <excludeFolder url="file://$MODULE_DIR$/data-pr_rel" />
     </content>
     <orderEntry type="jdk" jdkName="Python 3.14 (oewn-core)" jdkType="Python SDK" />
     <orderEntry type="sourceFolder" forTests="false" />
