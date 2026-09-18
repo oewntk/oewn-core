@@ -19,7 +19,6 @@
       <excludeFolder url="file://$MODULE_DIR$/validate-xml" />
       <excludeFolder url="file://$MODULE_DIR$/validate-xml/dtd" />
       <excludeFolder url="file://$MODULE_DIR$/images" />
-      <excludeFolder url="file://$MODULE_DIR$/.pytype" />
       <excludeFolder url="file://$MODULE_DIR$/build" />
       <excludeFolder url="file://$MODULE_DIR$/dist" />
       <excludeFolder url="file://$MODULE_DIR$/oewn_core.egg-info" />
@@ -33,6 +32,7 @@
       <excludeFolder url="file://$MODULE_DIR$/data-out-tweaked" />
       <excludeFolder url="file://$MODULE_DIR$/data-out-plus" />
       <excludeFolder url="file://$MODULE_DIR$/data-pr_adv" />
+      <excludeFolder url="file://$MODULE_DIR$/data-pr_adv0" />
       <excludeFolder url="file://$MODULE_DIR$/data-pr_rel" />
     </content>
     <orderEntry type="jdk" jdkName="Python 3.14 (oewn-core)" jdkType="Python SDK" />
