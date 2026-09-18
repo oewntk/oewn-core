@@ -1,0 +1,23 @@
+# (generated with --quick)
+
+import argparse
+import oewn_core.wordnet
+import sys
+import time
+import yaml
+from typing import Any, Optional
+
+Entry: type[oewn_core.wordnet.Entry]
+Sense: type[oewn_core.wordnet.Sense]
+WordnetModel: type[oewn_core.wordnet.WordnetModel]
+duration: float
+end_time: float
+start_time: float
+
+def entry_to_yaml(entry: oewn_core.wordnet.Entry) -> Optional[dict[str, Any]]: ...
+def load_and_inject(in_dir: str, syntagnet: str, pickled: Optional[str] = ...) -> oewn_core.wordnet.WordnetModel: ...
+def main() -> None: ...
+def save(wn: oewn_core.wordnet.WordnetModel, home: str) -> None: ...
+def save_entries(wn: oewn_core.wordnet.WordnetModel, home: str) -> None: ...
+def sense_relations_to_yaml(sense: oewn_core.wordnet.Sense) -> list[str]: ...
+def sense_to_yaml(sense: oewn_core.wordnet.Sense) -> Optional[dict[str, Any]]: ...

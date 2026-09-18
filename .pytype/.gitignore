@@ -1,0 +1,4 @@
+# Automatically created by pytype
+.ninja_log
+build.ninja
+imports

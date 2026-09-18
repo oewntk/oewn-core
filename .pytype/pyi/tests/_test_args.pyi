@@ -1,0 +1,6 @@
+# (generated with --quick)
+
+import argparse
+
+def list_of(*args) -> list[str]: ...
+def main() -> None: ...
