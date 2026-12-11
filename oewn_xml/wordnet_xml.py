@@ -270,6 +270,8 @@ class DashNameFactory(NameFactory):
     def escape_lemma(self, lemma) -> str:
         """
         Escape the lemma so that it contains only valid characters for inclusion in XML ID
+        :param lemma: target lemma
+        :return: escaped lemma
         """
 
         def escape_char(c):
@@ -289,6 +291,8 @@ class DashNameFactory(NameFactory):
         """
         Reverse the escaping and retrieve the original lemma
         Reversing the keys matters because application order matters
+        :param esc_lemma: escaped lemma
+        :return: unescaped lemma
         """
 
         s = esc_lemma
@@ -302,6 +306,8 @@ class DashNameFactory(NameFactory):
         """
         Escape the lemma so that it contains only valid characters for inclusion in XML ID
         within the context of sense id factory
+        :param lemma: target lemma
+        :return: escaped lemma
         """
 
         def escape_char(c):
@@ -321,6 +327,8 @@ class DashNameFactory(NameFactory):
         """
         Reverse the escaping and retrieve the original lemma
         within the context of sense id factory
+        :param esc_lemma: escaped lemma
+        :return: unescaped lemma
         """
         s = esc_lemma
         for seq in self.char_escapes_for_sk_reverse:
@@ -328,7 +336,11 @@ class DashNameFactory(NameFactory):
         return s
 
     def escape_sensekey(self, sensekey) -> str:
-        """Escape the sensekey so that it contains valid characters for XML ID"""
+        """
+        Escape the sensekey so that it contains valid characters for XML ID
+        :param sensekey: target sensekey
+        :return: escaped sensekey
+        """
         if '%' in sensekey:
             l, lex_sense = split_at_last(sensekey, '%')
             lemma = self.escape_lemma_in_sensekey(l)
@@ -344,6 +356,8 @@ class DashNameFactory(NameFactory):
     def unescape_sensekey(self, esc_sensekey) -> str:
         """
         Unescape an OEWN sense key to a WN sense key
+        :param esc_sensekey: escaped sense key
+        :return: unescaped sense key
         """
         if self.xml_percent_sep in esc_sensekey:
             l, lex_sense = split_at_last(esc_sensekey, self.xml_percent_sep)
