@@ -233,9 +233,10 @@ def check_symmetry_synset(wn: WordnetModel, synset: Synset) -> None:
         t = Synset.Relation.Type(r.relation_type)
         if t in Synset.Relation.inverses:
             t2 = Synset.Relation.inverses[t]
-            synset2 = wn.synset_resolver[r.target]
-            if not any(r for r in synset2.relations if r.target == synset.id and Synset.Relation.Type(r.relation_type) == t2):
-                warn(f'No symmetric relation for {synset.id} ={r.relation_type}=> {synset2.id}')
+            if is_synset_id(r.target):
+                synset2 = wn.synset_resolver[r.target]
+                if not any(r for r in synset2.relations if r.target == synset.id and Synset.Relation.Type(r.relation_type) == t2):
+                    warn(f'No symmetric relation for {synset.id} ={r.relation_type}=> {synset2.id}')
 
 
 def check_symmetry_sense(wn: WordnetModel, sense: Sense) -> None:
@@ -244,12 +245,10 @@ def check_symmetry_sense(wn: WordnetModel, sense: Sense) -> None:
             t = Sense.Relation.Type(r.relation_type)
             if t in Sense.Relation.inverses:
                 t2 = Sense.Relation.inverses[t]
-                sense2 = wn.sense_resolver[r.target]
-                if not any(r for r in sense2.relations if
-                           r.target == sense.id and
-                           not r.other_type and
-                           Sense.Relation.Type(r.relation_type) == t2):
-                    warn(f'No symmetric relation for {sense.id} ={r.relation_type}=> {sense2.id}')
+                if is_sense_key(r.target):
+                    sense2 = wn.sense_resolver[r.target]
+                    if not any(r for r in sense2.relations if r.target == sense.id and not r.other_type and Sense.Relation.Type(r.relation_type) == t2):
+                        warn(f'No symmetric relation for {sense.id} ={r.relation_type}=> {sense2.id}')
 
 
 def check_symmetry(wn: WordnetModel) -> None:
