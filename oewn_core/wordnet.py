@@ -39,7 +39,7 @@ class Entry:
 
     @property
     def mkey(self) -> Tuple[str, str]:
-        return self.lemma, self.nvar
+        return self.lemma, self.nvare
 
     @property
     def sensekeys(self) -> List[str]:
@@ -50,7 +50,7 @@ class Entry:
         return [s.synsetid for s in self.senses]
 
     @property
-    def nvar(self) -> str:
+    def nvare(self) -> str:
         return 'a' if self.pos == 's' else self.pos
 
 
@@ -190,7 +190,7 @@ class Synset:
         self.resolved_members = None  # restore o a default or None value
 
     @property
-    def nvar(self) -> str:
+    def nvare(self) -> str:
         return 'a' if self.pos == 's' else self.pos
 
     class Relation:
@@ -522,7 +522,7 @@ class WordnetModel:
         """ Synset members generator """
         for s in self.synsets:
             for m in s.members:
-                yield m, s.nvar, s.id
+                yield m, s.nvare, s.id
 
     @property
     def verbframe_resolver(self) -> Dict[str, str]:
