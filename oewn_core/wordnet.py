@@ -436,6 +436,7 @@ class PartOfSpeech(Enum):
     ADJECTIVE = 'a'
     ADVERB = 'r'
     ADJECTIVE_SATELLITE = 's'
+    NAME = 'e'
 
 
 class WordnetModel:
@@ -546,6 +547,7 @@ class WordnetModel:
                 if t in Sense.Relation.inverses:
                     inv_t = Sense.Relation.inverses[t]
                     if inv_t != t and t not in ignored_symmetric_sense_relations:
+
                         target_sense = self.sense_resolver[r.target]
                         if not target_sense:
                             raise ValueError(f'Unresolved target {r.target} in relation of type {t} in sense {sense.id}')
@@ -563,6 +565,7 @@ class WordnetModel:
             if t in Synset.Relation.inverses:
                 inv_t = Synset.Relation.inverses[t]
                 if inv_t != t and t not in ignored_symmetric_synset_relations:
+
                     target_synset = self.synset_resolver[r.target]
                     if not target_synset:
                         raise ValueError(f'Unresolved target {r.target} in relation of type {t} in synset {synset.id}')
