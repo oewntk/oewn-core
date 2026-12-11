@@ -16,6 +16,7 @@ import sys
 from collections import Counter
 from typing import Dict, Pattern, Tuple
 
+from ids import is_synset_id, is_sense_key
 from oewn_core.wordnet import Entry, Synset, Sense, PartOfSpeech, WordnetModel
 
 do_not_break_on_error: bool = False
@@ -196,10 +197,10 @@ def extract_lex_id(sense_key: str) -> int:
 def get_head_word(wn: WordnetModel, sense: Sense) -> Tuple[str, str] | None:
     synset = wn.synset_resolver[sense.synsetid]
     similars = [r for r in synset.relations if
-                Synset.Relation.Type(r.relation_type) == Synset.Relation.Type.SIMILAR and
-                # ignore satellites in non-Princeton sets
-                not r.target.startswith("9") and
-                not r.target.startswith("8")]
+        Synset.Relation.Type(r.relation_type) == Synset.Relation.Type.SIMILAR and
+        # ignore satellites in non-Princeton sets
+        not r.target.startswith("9") and
+        not r.target.startswith("8")]
     if len(similars) == 1:
         target_id = similars[0].target
         target = wn.synset_resolver[target_id]
@@ -285,8 +286,8 @@ def check_transitive_synset(wn: WordnetModel, synset: Synset) -> None:
                     if any(r for r in synset.relations if
                            r.target == r2.target and Synset.Relation.Type(r.relation_type) == Synset.Relation.Type.HYPERNYM):
                         trans = next(r for r in synset.relations if
-                                     r.target == r2.target and
-                                     Synset.Relation.Type(r.relation_type) == Synset.Relation.Type.HYPERNYM)
+                                r.target == r2.target and
+                                Synset.Relation.Type(r.relation_type) == Synset.Relation.Type.HYPERNYM)
                         warn(f'Transitive error for {synset.id} => {synset2.id} => {r2.target} with {synset.id} => {trans.target}')
 
 
@@ -441,15 +442,23 @@ def check_synset_relations(wn: WordnetModel, synset: Synset) -> None:
         t = Synset.Relation.Type(r.relation_type)
         # resolve target
         try:
-            target = wn.synset_resolver[r.target]
-            # cross-pos hypernym
-            if t == Synset.Relation.Type.HYPERNYM and not equal_pos(pos, PartOfSpeech(target.pos)):
-                warn(f'Cross-part-of-speech hypernym {synset.id} => {r.target}')
+            if is_synset_id(r.target):
+                target: Synset = wn.synset_resolver[r.target]
+                # cross-pos hypernym
+                pos2 = PartOfSpeech(target.pos)
+                if pos2 == PartOfSpeech.NAME:
+                    pos2 = PartOfSpeech.NOUN
+                if t == Synset.Relation.Type.HYPERNYM and not equal_pos(pos, pos2):
+                    warn(f'Cross-part-of-speech hypernym {synset.id} => {r.target}')
+            elif is_sense_key(r.target):
+                _: Sense = wn.sense_resolver[r.target]
+            else:
+                raise ValueError(f'Illegal target {r.target} in relation {r} of {synset}')
             # no synset antonym
             if t == Synset.Relation.Type.ANTONYM:
                 warn(f'Antonymy should be at the sense level {synset.id} => {r.target}')
         except KeyError as _:
-            warn(f'{synset.id} refers to nonexistent synset {r.target}')
+            warn(f'{synset.id} refers to nonexistent target {r.target}')
 
     # Duplicates
     sorted_relations = sorted(synset.relations, key=lambda _: (_.target, _.relation_type))
@@ -485,8 +494,8 @@ def check_synset_relations(wn: WordnetModel, synset: Synset) -> None:
     top = "00001740-n"
     if pos == PartOfSpeech.NOUN:
         hypernyms = [r for r in synset.relations if
-                     Synset.Relation.Type(r.relation_type) == Synset.Relation.Type.HYPERNYM or
-                     Synset.Relation.Type(r.relation_type) == Synset.Relation.Type.INSTANCE_HYPERNYM]
+            Synset.Relation.Type(r.relation_type) == Synset.Relation.Type.HYPERNYM or
+            Synset.Relation.Type(r.relation_type) == Synset.Relation.Type.INSTANCE_HYPERNYM]
         if not hypernyms and synset.id != top:
             warn(f'Noun synset {synset.id} has no hypernym')
 
