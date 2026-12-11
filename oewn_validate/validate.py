@@ -77,6 +77,8 @@ def check_valid_sense_id_for_target(sense_id: str, target_id: str) -> None:
     assert m2 is not None
     g2 = m2.group(1)
     pos2 = PartOfSpeech(g2)
+    if pos2 == PartOfSpeech.NAME:
+        pos2 = PartOfSpeech.NOUN
     if pos != pos2:
         warn(f'{target_id} target of {sense_id} is not well-formed')
 
