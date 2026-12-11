@@ -48,7 +48,7 @@ valid_head: str = f'[^ %]*'
 
 valid_sense_id: Pattern = re.compile(fr'^{valid_lemma}%([0-9]):[0-9]{{2}}:[0-9]{{2}}:{valid_head}:[0-9]{{0,2}}$')
 
-valid_synset_id: Pattern = re.compile('^[0-9]{8}-([nvars])$')
+valid_synset_id: Pattern = re.compile('^[0-9]{8}-([nvarse])$')
 
 
 def check_valid_id(any_id: str) -> None:
