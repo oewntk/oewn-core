@@ -129,8 +129,16 @@ lex_file_nums: Dict[str, int] = {
     "verb.stative": 42,
     "verb.weather": 43,
     "adj.ppl": 44,
-    "contrib.colloq": 50,
-    "contrib.plwn": 51}
+    'adv.contrast': 54,
+    'adv.degree': 51,
+    'adv.domain': 52,
+    'adv.focus': 53,
+    'adv.frequency': 48,
+    'adv.manner': 45,
+    'adv.spatial': 50,
+    'adv.speaker_oriented': 47,
+    'adv.temporal': 49,
+}
 
 ss_types: Dict[PartOfSpeech, int] = {
     PartOfSpeech.NOUN: 1,
