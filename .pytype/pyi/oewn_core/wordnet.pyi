@@ -39,6 +39,7 @@ class PartOfSpeech(enum.Enum):
     ADVERB: Literal['r']
     NOUN: Literal['n']
     VERB: Literal['v']
+    NAME: Literal['e']
     __doc__: ClassVar[str]
 
 class Pronunciation:

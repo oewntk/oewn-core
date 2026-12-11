@@ -429,7 +429,7 @@ def to_xml_entry_id(lemma: str, pos: str, discriminant: str | None = None, name_
 def from_xml_entry_id(xml_entry_id: str, name_factory=default_factory) -> Tuple[str, str, str | None]:
     entry_id2 = xml_entry_id[key_prefix_len:]
     pos_discriminant = entry_id2[-1]
-    if pos_discriminant in ('n', 'v', 'a', 'r'):
+    if pos_discriminant in ('n', 'v', 'a', 'r', 'e'):
         lemma = entry_id2[:-2]
         pos = pos_discriminant
         discriminant = None

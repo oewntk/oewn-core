@@ -168,6 +168,8 @@ def make_sensekey(lemma: str, pos: str, lex_name: str, idx: int) -> str:
             return 4
         elif t == 's':
             return 5
+        elif t == 'e':
+            return 1
         else:
             raise Exception(t)
 
