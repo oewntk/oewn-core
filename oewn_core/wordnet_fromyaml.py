@@ -44,7 +44,9 @@ def load_entries(home: str, verbose: bool = False) -> Tuple[List[Entry], Dict[st
     sense_resolver: Dict[str, Sense] = {}
     member_resolver: Dict[Tuple[str, str], Entry] = {}
     entries: List[Entry] = []
-    for f in glob(f'{home}/entries-*.yaml'):
+    base_files = glob(f'{home}/entries-[0a-z].yaml')
+    plus_files = glob(f'{home}/entries-[A-Z].yaml')
+    for f in base_files + plus_files:
         with open(f, encoding='utf-8') as inp:
             if verbose:
                 print(f'- {f}')
@@ -79,7 +81,8 @@ def load_synsets(home: str, verbose: bool = False) -> Tuple[List[Synset], Dict[s
     verb_files = glob(f'{home}/verb*.yaml')
     adj_files = glob(f'{home}/adj*.yaml')
     adv_files = glob(f'{home}/adv*.yaml')
-    for f in noun_files + verb_files + adj_files + adv_files:
+    plus_files = glob(f'{home}/name*.yaml')
+    for f in noun_files + verb_files + adj_files + adv_files + plus_files:
         lex_name = Path(f).stem
         with open(f, encoding='utf-8') as inp:
             if verbose:
