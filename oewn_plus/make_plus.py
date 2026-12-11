@@ -191,7 +191,7 @@ def handle_orphans(synsets: List[Synset],
     for synset in synsets:
         for member in synset.members:
             if (member, synset.id) not in member_resolver:
-                pos = synset.nvar
+                pos = synset.nvare
                 key = (member, pos, None)
                 existing = entry_resolver.get(key)
                 entry = existing if existing is not None else Entry(member, pos, None)
