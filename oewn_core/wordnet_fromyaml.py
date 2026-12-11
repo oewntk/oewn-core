@@ -35,7 +35,7 @@ def load_verbframes(home: str) -> List[VerbFrame]:
         return [VerbFrame(k, v) for k, v in y.items()]
 
 
-def load_entries(home: str) -> Tuple[List[Entry], Dict[str, Sense], Dict[Tuple[str, str], Entry]]:
+def load_entries(home: str, verbose: bool = False) -> Tuple[List[Entry], Dict[str, Sense], Dict[Tuple[str, str], Entry]]:
     """
     Load entries from YAML
     :param home: home dir for YAML entries-*.yaml file
@@ -46,6 +46,8 @@ def load_entries(home: str) -> Tuple[List[Entry], Dict[str, Sense], Dict[Tuple[s
     entries: List[Entry] = []
     for f in glob(f'{home}/entries-*.yaml'):
         with open(f, encoding='utf-8') as inp:
+            if verbose:
+                print(f'- {f}')
             y: Dict[str, Any] = yaml.load(inp, Loader=yaml.CLoader)
             for lemma, poses_discriminants in y.items():
                 for pos_discriminant, entry_y in poses_discriminants.items():
@@ -65,7 +67,7 @@ def load_entries(home: str) -> Tuple[List[Entry], Dict[str, Sense], Dict[Tuple[s
     return entries, sense_resolver, member_resolver
 
 
-def load_synsets(home: str) -> Tuple[List[Synset], Dict[str, Synset]]:
+def load_synsets(home: str, verbose: bool = False) -> Tuple[List[Synset], Dict[str, Synset]]:
     """
     Load synsets from YAML
     :param home: home dir for YAML (noun|verb|adj|adv))-*.yaml file
@@ -80,6 +82,8 @@ def load_synsets(home: str) -> Tuple[List[Synset], Dict[str, Synset]]:
     for f in noun_files + verb_files + adj_files + adv_files:
         lex_name = Path(f).stem
         with open(f, encoding='utf-8') as inp:
+            if verbose:
+                print(f'- {f}')
             y: Dict[str, Any] = yaml.load(inp, Loader=yaml.CLoader)
             for synsetid, synset_y in y.items():
                 synset = load_synset(synset_y, synsetid, lex_name)
@@ -144,7 +148,7 @@ def load_synset(y: Dict[str, Any], synsetid: str, lex_name: str) -> Synset:
     return ss
 
 
-def load_core(home: str) -> WordnetModel:
+def load_core(home: str, verbose: bool = False) -> WordnetModel:
     """
     Load synset from YAML
     :param home: home dir for YAML *.yaml file
@@ -156,10 +160,10 @@ def load_core(home: str) -> WordnetModel:
                       '2026',
                       'https://github.com/globalwordnet/english-wordnet')
     # lex entries
-    wn.entries, wn.sense_resolver, wn.member_resolver = load_entries(home)
+    wn.entries, wn.sense_resolver, wn.member_resolver = load_entries(home, verbose = verbose)
 
     # synsets
-    wn.synsets, wn.synset_resolver = load_synsets(home)
+    wn.synsets, wn.synset_resolver = load_synsets(home, verbose = verbose)
 
     # frames
     wn.verbframes = load_verbframes(home)
@@ -170,7 +174,7 @@ def load_core(home: str) -> WordnetModel:
 def load(home: str, extend: bool=True, resolve: bool=False, verbose: bool = False) -> WordnetModel:
     if verbose:
         print(f'loading from YAML in {home}')
-    wn = load_core(home)
+    wn = load_core(home, verbose = verbose)
     if verbose:
         print(f'loaded {wn} from YAML in {home}')
     if extend:
@@ -197,8 +201,9 @@ def load(home: str, extend: bool=True, resolve: bool=False, verbose: bool = Fals
 def main() -> WordnetModel:
     arg_parser = argparse.ArgumentParser(description="load from yaml")
     arg_parser.add_argument('in_dir', type=str, help='from-dir')
+    arg_parser.add_argument('--verbose', action='store_true', default=False, help='verbose')
     args = arg_parser.parse_args()
-    return load(args.in_dir)
+    return load(args.in_dir, verbose = args.verbose)
 
 
 if __name__ == '__main__':
