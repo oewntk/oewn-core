@@ -552,12 +552,17 @@ class WordnetModel:
                         if is_sense_key(r.target):
                             target_sense = self.sense_resolver[r.target]
                             if not target_sense:
-                                raise ValueError(f'Unresolved target {r.target} in relation of type {t} in sense {sense.id}')
+                                raise ValueError(f'Unresolved sense target {r.target} in relation of type {t} in sense {sense.id}')
                             if not any(r2 for r2 in target_sense.relations if
                                        r2.target == sense.id and not r2.other_type and Sense.Relation.Type(r2.relation_type) == inv_t):
                                 target_sense.relations.append(Sense.Relation(sense.id, inv_t.value))
                         elif is_synset_id(r.target):
+                            target_synset = self.synset_resolver[r.target]
+                            if not target_synset:
+                                raise ValueError(f'Unresolved synset target {r.target} in relation of type {t} in sense {sense.id}')
                             pass
+                        else:
+                            raise ValueError(f'Invalid target {r.target} in relation of type {t} in sense {sense.id}')
 
     def extend_synset_relations(self, synset: Synset) -> None:
         """
@@ -572,11 +577,16 @@ class WordnetModel:
                     if is_synset_id(r.target):
                         target_synset = self.synset_resolver[r.target]
                         if not target_synset:
-                            raise ValueError(f'Unresolved target {r.target} in relation of type {t} in synset {synset.id}')
+                            raise ValueError(f'Unresolved synset target {r.target} in relation of type {t} in synset {synset.id}')
                         if not any(r2 for r2 in target_synset.relations if r2.target == synset.id and Synset.Relation.Type(r2.relation_type) == inv_t):
                             target_synset.relations.append(Synset.Relation(synset.id, inv_t.value))
                     elif is_sense_key(r.target):
+                        target_sense = self.sense_resolver[r.target]
+                        if not target_sense:
+                            raise ValueError(f'Unresolved sense target {r.target} in relation of type {t} in synset {synset.id}')
                         pass
+                    else:
+                        raise ValueError(f'Invalid target {r.target} in relation of type {t} in synset {synset.id}')
 
     def resolve(self) -> None:
         """
