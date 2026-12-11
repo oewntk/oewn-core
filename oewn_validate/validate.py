@@ -545,9 +545,11 @@ if __name__ == "__main__":
     arg_parser.add_argument('pickled', type=str, nargs='?', default='oewn.pickle', help='from-pickle')
     arg_parser.add_argument('--do_not_break_on_error', action='store_true', default=False, help='do not break on error')
     arg_parser.add_argument('--skip_symmetry', action='store_true', default=False, help='drop symmetry tests')
+    arg_parser.add_argument('--verbose', action='store_true', default=False, help='verbose')
     args: argparse.Namespace = arg_parser.parse_args()
     do_not_break_on_error: bool = args.do_not_break_on_error
     skip_symmetry: bool = args.skip_symmetry
+    verbose: bool = args.verbose
 
 
     def get_wn() -> WordnetModel:
@@ -555,7 +557,7 @@ if __name__ == "__main__":
             from oewn_core.deserialize import load as pickle_load
             return pickle_load(args.in_dir, args.pickled)  # , extend=True
         from oewn_core.wordnet_fromyaml import load as yaml_load
-        return yaml_load(args.in_dir)  # , extend=True
+        return yaml_load(args.in_dir, verbose=verbose)  # , extend=True
 
 
     _wn: WordnetModel = get_wn()
