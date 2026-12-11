@@ -395,6 +395,18 @@ def check_sense_relations(wn: WordnetModel, sense: Sense) -> None:
 
     # Iterate
     for r in sense.relations:
+        _ = Sense.Relation.Type(r.relation_type) if not r.other_type else Sense.Relation.OtherType(r.relation_type)
+        # resolve target
+        try:
+            if is_synset_id(r.target):
+                _: Synset = wn.synset_resolver[r.target]
+            elif is_sense_key(r.target):
+                _: Sense = wn.sense_resolver[r.target]
+            else:
+                raise ValueError(f'Illegal target {r.target} in sense relation {r} of {synset}')
+        except KeyError as _:
+            warn(f'{synset.id} refers to nonexistent sense relation target {r.target}')
+        # pertainym
         if not r.other_type and Sense.Relation.Type(r.relation_type) == Sense.Relation.Type.PERTAINYM:
             if not equal_pos(pos, PartOfSpeech.ADJECTIVE) and not equal_pos(pos, PartOfSpeech.ADVERB):
                 warn(f'Pertainym {r.target} of {sense.id} should be between adjectives')
@@ -453,12 +465,12 @@ def check_synset_relations(wn: WordnetModel, synset: Synset) -> None:
             elif is_sense_key(r.target):
                 _: Sense = wn.sense_resolver[r.target]
             else:
-                raise ValueError(f'Illegal target {r.target} in relation {r} of {synset}')
+                raise ValueError(f'Illegal target {r.target} in synset relation {r} of {synset}')
             # no synset antonym
             if t == Synset.Relation.Type.ANTONYM:
                 warn(f'Antonymy should be at the sense level {synset.id} => {r.target}')
         except KeyError as _:
-            warn(f'{synset.id} refers to nonexistent target {r.target}')
+            warn(f'{synset.id} refers to nonexistent synset relation target {r.target}')
 
     # Duplicates
     sorted_relations = sorted(synset.relations, key=lambda _: (_.target, _.relation_type))
