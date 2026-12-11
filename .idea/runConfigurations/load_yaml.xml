@@ -17,7 +17,7 @@
     <option name="RUN_TOOL" value="" />
     <option name="RUN_AS_SCRIPT" value="false" />
     <option name="SCRIPT_NAME" value="$ProjectFileDir$/oewn_core/wordnet_fromyaml.py" />
-    <option name="PARAMETERS" value="data-in" />
+    <option name="PARAMETERS" value="--verbose data-in" />
     <option name="SHOW_COMMAND_LINE" value="false" />
     <option name="EMULATE_TERMINAL" value="false" />
     <option name="MODULE_MODE" value="false" />
