@@ -104,7 +104,7 @@ class Sense:
 
         inverses: Dict[Type, Type] = {
             Type.DOMAIN_REGION: Type.HAS_DOMAIN_REGION,
-            Type.HAS_DOMAIN_REGION: Type.DOMAIN_REGION,
+            #Type.HAS_DOMAIN_REGION: Type.DOMAIN_REGION,
             Type.DOMAIN_TOPIC: Type.HAS_DOMAIN_TOPIC,
             Type.HAS_DOMAIN_TOPIC: Type.DOMAIN_TOPIC,
             Type.EXEMPLIFIES: Type.IS_EXEMPLIFIED_BY,
@@ -113,7 +113,7 @@ class Sense:
             Type.SIMILAR: Type.SIMILAR,
             Type.COLLOCATION: Type.COLLOCATION,
             Type.ALSO: Type.ALSO,
-            Type.DERIVATION: Type.DERIVATION,
+            #Type.DERIVATION: Type.DERIVATION,
         }
 
         class OtherType(StrEnum):
@@ -279,9 +279,9 @@ class Synset:
             Type.MERO_LOCATION: Type.HOLO_LOCATION,
             Type.HOLO_LOCATION: Type.MERO_LOCATION,
             Type.MERO_MEMBER: Type.HOLO_MEMBER,
-            Type.HOLO_MEMBER: Type.MERO_MEMBER,
+            #Type.HOLO_MEMBER: Type.MERO_MEMBER,
             Type.MERO_PART: Type.HOLO_PART,
-            Type.HOLO_PART: Type.MERO_PART,
+            #Type.HOLO_PART: Type.MERO_PART,
             Type.MERO_PORTION: Type.HOLO_PORTION,
             Type.HOLO_PORTION: Type.MERO_PORTION,
             Type.MERO_SUBSTANCE: Type.HOLO_SUBSTANCE,
@@ -301,9 +301,9 @@ class Synset:
             Type.ENTAILS: Type.IS_ENTAILED_BY,
             Type.IS_ENTAILED_BY: Type.ENTAILS,
             Type.DOMAIN_REGION: Type.HAS_DOMAIN_REGION,
-            Type.HAS_DOMAIN_REGION: Type.DOMAIN_REGION,
+            #Type.HAS_DOMAIN_REGION: Type.DOMAIN_REGION,
             Type.DOMAIN_TOPIC: Type.HAS_DOMAIN_TOPIC,
-            Type.HAS_DOMAIN_TOPIC: Type.DOMAIN_TOPIC,
+            #Type.HAS_DOMAIN_TOPIC: Type.DOMAIN_TOPIC,
             Type.EXEMPLIFIES: Type.IS_EXEMPLIFIED_BY,
             Type.IS_EXEMPLIFIED_BY: Type.EXEMPLIFIES,
             Type.ROLE: Type.INVOLVED,
@@ -337,8 +337,8 @@ class Synset:
             Type.ANTONYM: Type.ANTONYM,
             Type.EQ_SYNONYM: Type.EQ_SYNONYM,
             Type.SIMILAR: Type.SIMILAR,
-            # Type.ALSO: Type.ALSO,
-            Type.ATTRIBUTE: Type.ATTRIBUTE,
+            #Type.ALSO: Type.ALSO,
+            #Type.ATTRIBUTE: Type.ATTRIBUTE,
             Type.CO_ROLE: Type.CO_ROLE
         }
 
