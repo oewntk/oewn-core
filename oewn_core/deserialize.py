@@ -19,15 +19,27 @@ import time
 from oewn_core.wordnet import WordnetModel
 
 
-def load_pickle(path: str, file='wn.pickle') -> WordnetModel:
+def load_pickle(home: str, file='wn.pickle') -> WordnetModel:
     """
     Load model from pickle file in path
+    :param home: parent path to pickle file
+    :param file: name of pickle file
+    :return: model
     """
-    with open(f"{path}/{file}", "rb") as out:
+    with open(f"{home}/{file}", "rb") as out:
         return pickle.load(out)
 
 
 def load(home: str, file='oewn.pickle', extend: bool = True, resolve: bool = False, verbose: bool = False) -> WordnetModel:
+    """
+    Load model from pickle file in home directory
+    :param home: parent path to pickle file
+    :param file: name of pickle file
+    :param extend: whether to extend too inverse relations
+    :param resolve: whether to try and resolve IDs
+    :param verbose: verbose mode
+    :return: model
+    """
     if verbose:
         print(f'loading from pickle {file} in {home}')
     wn = load_pickle(home, file=file)

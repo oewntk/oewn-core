@@ -20,7 +20,10 @@ import yaml
 
 
 def normalize(home: str, verbose: bool = False) -> None:
-    """ Normalize (home dir)"""
+    """
+    Normalize
+    :param home home dir
+    """
     if verbose:
         print(f'normalizing YAML in {home}')
     for f in glob.glob(f"{home}/*.yaml"):
@@ -43,6 +46,7 @@ def main() -> None:
     arg_parser.add_argument('in_dir', type=str, help='from-dir')
     args = arg_parser.parse_args()
     normalize(args.in_dir)
+
 
 if __name__ == '__main__':
     start_time = time.time()
