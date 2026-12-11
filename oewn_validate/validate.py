@@ -141,6 +141,7 @@ lex_file_nums: Dict[str, int] = {
 }
 
 ss_types: Dict[PartOfSpeech, int] = {
+    PartOfSpeech.NAME: 1,
     PartOfSpeech.NOUN: 1,
     PartOfSpeech.VERB: 2,
     PartOfSpeech.ADJECTIVE: 3,
