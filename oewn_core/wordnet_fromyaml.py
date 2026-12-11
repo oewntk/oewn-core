@@ -35,18 +35,21 @@ def load_verbframes(home: str) -> List[VerbFrame]:
         return [VerbFrame(k, v) for k, v in y.items()]
 
 
-def load_entries(home: str, verbose: bool = False) -> Tuple[List[Entry], Dict[str, Sense], Dict[Tuple[str, str], Entry]]:
+def load_entries(home: str, base: bool = False, verbose: bool = False) -> Tuple[List[Entry], Dict[str, Sense], Dict[Tuple[str, str], Entry]]:
     """
     Load entries from YAML
     :param home: home dir for YAML entries-*.yaml file
+    :param base: base (without namenet)
+    :param verbose: verbose mode
     :return: list of entries, sense resolver, member resolver
     """
     sense_resolver: Dict[str, Sense] = {}
     member_resolver: Dict[Tuple[str, str], Entry] = {}
     entries: List[Entry] = []
-    base_files = glob(f'{home}/entries-[0a-z].yaml')
-    plus_files = glob(f'{home}/entries-[A-Z].yaml')
-    for f in base_files + plus_files:
+    files = glob(f'{home}/entries-[0a-z].yaml')
+    if not base:
+        files += glob(f'{home}/entries-[A-Z].yaml')
+    for f in files:
         with open(f, encoding='utf-8') as inp:
             if verbose:
                 print(f'- {f}')
@@ -69,10 +72,12 @@ def load_entries(home: str, verbose: bool = False) -> Tuple[List[Entry], Dict[st
     return entries, sense_resolver, member_resolver
 
 
-def load_synsets(home: str, verbose: bool = False) -> Tuple[List[Synset], Dict[str, Synset]]:
+def load_synsets(home: str, base: bool = False, verbose: bool = False) -> Tuple[List[Synset], Dict[str, Synset]]:
     """
     Load synsets from YAML
-    :param home: home dir for YAML (noun|verb|adj|adv))-*.yaml file
+    :param home: home dir for YAML (noun|verb|adj|adv)-*.yaml file
+    :param base: base (without namenet)
+    :param verbose: verbose mode
     :return: list of synsets, synset resolver
     """
     resolver: Dict[str, Synset] = {}
@@ -81,8 +86,10 @@ def load_synsets(home: str, verbose: bool = False) -> Tuple[List[Synset], Dict[s
     verb_files = glob(f'{home}/verb*.yaml')
     adj_files = glob(f'{home}/adj*.yaml')
     adv_files = glob(f'{home}/adv*.yaml')
-    plus_files = glob(f'{home}/name*.yaml')
-    for f in noun_files + verb_files + adj_files + adv_files + plus_files:
+    files = noun_files + verb_files + adj_files + adv_files
+    if not base:
+        files += glob(f'{home}/name*.yaml')
+    for f in files:
         lex_name = Path(f).stem
         with open(f, encoding='utf-8') as inp:
             if verbose:
@@ -151,11 +158,13 @@ def load_synset(y: Dict[str, Any], synsetid: str, lex_name: str) -> Synset:
     return ss
 
 
-def load_core(home: str, verbose: bool = False) -> WordnetModel:
+def load_core(home: str, base: bool = False, verbose: bool = False) -> WordnetModel:
     """
-    Load synset from YAML
+    Load core from YAML
     :param home: home dir for YAML *.yaml file
-    :return: unresolved, unextended model
+    :param base: base (without namenet)
+    :param verbose: verbose mode
+    :return: model
     """
     wn = WordnetModel('oewn', 'Open English Wordnet', 'en',
                       'english-wordnet@googlegroups.com',
@@ -163,10 +172,10 @@ def load_core(home: str, verbose: bool = False) -> WordnetModel:
                       '2026',
                       'https://github.com/globalwordnet/english-wordnet')
     # lex entries
-    wn.entries, wn.sense_resolver, wn.member_resolver = load_entries(home, verbose = verbose)
+    wn.entries, wn.sense_resolver, wn.member_resolver = load_entries(home, base = base, verbose = verbose)
 
     # synsets
-    wn.synsets, wn.synset_resolver = load_synsets(home, verbose = verbose)
+    wn.synsets, wn.synset_resolver = load_synsets(home, base = base, verbose = verbose)
 
     # frames
     wn.verbframes = load_verbframes(home)
@@ -174,10 +183,19 @@ def load_core(home: str, verbose: bool = False) -> WordnetModel:
     return wn
 
 
-def load(home: str, extend: bool=True, resolve: bool=False, verbose: bool = False) -> WordnetModel:
+def load(home: str, extend: bool=True, resolve: bool=False, base: bool = False, verbose: bool = False) -> WordnetModel:
+    """
+    Load from YAML
+    :param home: home dir for YAML *.yaml file
+    :param extend: extend to inverse relations
+    :param resolve: perform resolution
+    :param base: base (without namenet)
+    :param verbose: verbose mode
+    :return: model
+    """
     if verbose:
         print(f'loading from YAML in {home}')
-    wn = load_core(home, verbose = verbose)
+    wn = load_core(home, base = base, verbose = verbose)
     if verbose:
         print(f'loaded {wn} from YAML in {home}')
     if extend:
@@ -204,9 +222,10 @@ def load(home: str, extend: bool=True, resolve: bool=False, verbose: bool = Fals
 def main() -> WordnetModel:
     arg_parser = argparse.ArgumentParser(description="load from yaml")
     arg_parser.add_argument('in_dir', type=str, help='from-dir')
+    arg_parser.add_argument('--base', action='store_true', default=False, help='base')
     arg_parser.add_argument('--verbose', action='store_true', default=False, help='verbose')
     args = arg_parser.parse_args()
-    return load(args.in_dir, verbose = args.verbose)
+    return load(args.in_dir, base = args.base, verbose = args.verbose)
 
 
 if __name__ == '__main__':
