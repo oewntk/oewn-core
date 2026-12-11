@@ -560,7 +560,7 @@ class WordnetModel:
                             target_synset = self.synset_resolver[r.target]
                             if not target_synset:
                                 raise ValueError(f'Unresolved synset target {r.target} in relation of type {t} in sense {sense.id}')
-                            pass
+                            target_synset.relations.append(Synset.Relation(sense.id, inv_t.value))
                         else:
                             raise ValueError(f'Invalid target {r.target} in relation of type {t} in sense {sense.id}')
 
@@ -584,7 +584,7 @@ class WordnetModel:
                         target_sense = self.sense_resolver[r.target]
                         if not target_sense:
                             raise ValueError(f'Unresolved sense target {r.target} in relation of type {t} in synset {synset.id}')
-                        pass
+                        target_sense.relations.append(Sense.Relation(synset.id, inv_t.value))
                     else:
                         raise ValueError(f'Invalid target {r.target} in relation of type {t} in synset {synset.id}')
 
