@@ -420,7 +420,8 @@ def check_members(wn: WordnetModel, synset: Synset) -> None:
 
 def check_synset_relations(wn: WordnetModel, synset: Synset) -> None:
     pos = PartOfSpeech(synset.pos)
-
+    if pos == PartOfSpeech.NAME:
+        pos = PartOfSpeech.NOUN
     # Iterate
     for r in synset.relations:
         t = Synset.Relation.Type(r.relation_type)
