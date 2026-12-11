@@ -48,7 +48,7 @@ def load_entries(home: str, base: bool = False, verbose: bool = False) -> Tuple[
     entries: List[Entry] = []
     files = glob(f'{home}/entries-[0a-z].yaml')
     if not base:
-        files += glob(f'{home}/entries-[A-Z]-name.yaml')
+        files += glob(f'{home}/entries-[0A-Z]-name.yaml')
     for f in files:
         with open(f, encoding='utf-8') as inp:
             if verbose:
