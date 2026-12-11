@@ -35,7 +35,7 @@
       <excludeFolder url="file://$MODULE_DIR$/data-pr_adv0" />
       <excludeFolder url="file://$MODULE_DIR$/data-pr_rel" />
     </content>
-    <orderEntry type="jdk" jdkName="Python 3.14 (oewn-core)" jdkType="Python SDK" />
+    <orderEntry type="jdk" jdkName="$MODULE_DIR$/.venv" jdkType="Python SDK" />
     <orderEntry type="sourceFolder" forTests="false" />
   </component>
 </module>
