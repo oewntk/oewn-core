@@ -13,6 +13,8 @@ from enum import StrEnum, Enum
 from typing import Any, Optional, Tuple, List, Dict, Set, Generator
 from collections import defaultdict
 
+from ids import is_sense_key, is_synset_id
+
 
 class Entry:
     """The lexical entry consists of a single word"""
@@ -547,13 +549,15 @@ class WordnetModel:
                 if t in Sense.Relation.inverses:
                     inv_t = Sense.Relation.inverses[t]
                     if inv_t != t and t not in ignored_symmetric_sense_relations:
-
-                        target_sense = self.sense_resolver[r.target]
-                        if not target_sense:
-                            raise ValueError(f'Unresolved target {r.target} in relation of type {t} in sense {sense.id}')
-                        if not any(r2 for r2 in target_sense.relations if
-                                   r2.target == sense.id and not r2.other_type and Sense.Relation.Type(r2.relation_type) == inv_t):
-                            target_sense.relations.append(Sense.Relation(sense.id, inv_t.value))
+                        if is_sense_key(r.target):
+                            target_sense = self.sense_resolver[r.target]
+                            if not target_sense:
+                                raise ValueError(f'Unresolved target {r.target} in relation of type {t} in sense {sense.id}')
+                            if not any(r2 for r2 in target_sense.relations if
+                                       r2.target == sense.id and not r2.other_type and Sense.Relation.Type(r2.relation_type) == inv_t):
+                                target_sense.relations.append(Sense.Relation(sense.id, inv_t.value))
+                        elif is_synset_id(r.target):
+                            pass
 
     def extend_synset_relations(self, synset: Synset) -> None:
         """
@@ -565,12 +569,14 @@ class WordnetModel:
             if t in Synset.Relation.inverses:
                 inv_t = Synset.Relation.inverses[t]
                 if inv_t != t and t not in ignored_symmetric_synset_relations:
-
-                    target_synset = self.synset_resolver[r.target]
-                    if not target_synset:
-                        raise ValueError(f'Unresolved target {r.target} in relation of type {t} in synset {synset.id}')
-                    if not any(r2 for r2 in target_synset.relations if r2.target == synset.id and Synset.Relation.Type(r2.relation_type) == inv_t):
-                        target_synset.relations.append(Synset.Relation(synset.id, inv_t.value))
+                    if is_synset_id(r.target):
+                        target_synset = self.synset_resolver[r.target]
+                        if not target_synset:
+                            raise ValueError(f'Unresolved target {r.target} in relation of type {t} in synset {synset.id}')
+                        if not any(r2 for r2 in target_synset.relations if r2.target == synset.id and Synset.Relation.Type(r2.relation_type) == inv_t):
+                            target_synset.relations.append(Synset.Relation(synset.id, inv_t.value))
+                    elif is_sense_key(r.target):
+                        pass
 
     def resolve(self) -> None:
         """
