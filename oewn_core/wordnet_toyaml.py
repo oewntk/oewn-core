@@ -16,12 +16,13 @@ import yaml
 from ids import is_sense_key, is_synset_id
 from oewn_core.wordnet import (
     WordnetModel,
+    Entry,
     Sense,
     Synset,
     Example,
     ignored_symmetric_sense_relations,
     ignored_symmetric_synset_relations,
-    Entry,
+    ignored_symmetric_synset_relations_in_plus,
 )
 
 az = 'abcdefghijklmnopqrstuvwxyz'
