@@ -28,10 +28,11 @@ def main() -> None:
     arg_parser = argparse.ArgumentParser(description="load from yaml and save")
     arg_parser.add_argument('in_dir', type=str, help='from-dir')
     arg_parser.add_argument('out_dir', type=str, help='to-dir')
+    arg_parser.add_argument('--verbose', action='store_true', default=False, help='verbose')
     args = arg_parser.parse_args()
 
-    wn = load(args.in_dir)
-    save(wn, args.out_dir)
+    wn = load(args.in_dir, verbose=args.verbose)
+    save(wn, args.out_dir, verbose=args.verbose)
 
 
 if __name__ == '__main__':
