@@ -91,6 +91,7 @@ class Sense:
             ALSO = 'also'
             PARTICIPLE = 'participle'
             PERTAINYM = 'pertainym'
+            IS_PERTAINYM_OF = 'is_pertainym_of'
             DERIVATION = 'derivation'
             DOMAIN_TOPIC = 'domain_topic'
             HAS_DOMAIN_TOPIC = 'has_domain_topic'
@@ -118,8 +119,10 @@ class Sense:
 
         class OtherType(StrEnum):
             AGENT = 'agent'
+            IS_AGENT_OF = 'is_agent_of'
             MATERIAL = 'material'
             EVENT = 'event'
+            IS_EVENT_OF = 'is_event_of'
             INSTRUMENT = 'instrument'
             LOCATION = 'location'
             BY_MEANS_OF = 'by_means_of'
@@ -279,9 +282,9 @@ class Synset:
             Type.MERO_LOCATION: Type.HOLO_LOCATION,
             Type.HOLO_LOCATION: Type.MERO_LOCATION,
             Type.MERO_MEMBER: Type.HOLO_MEMBER,
-            #Type.HOLO_MEMBER: Type.MERO_MEMBER,
+            Type.HOLO_MEMBER: Type.MERO_MEMBER,
             Type.MERO_PART: Type.HOLO_PART,
-            #Type.HOLO_PART: Type.MERO_PART,
+            Type.HOLO_PART: Type.MERO_PART,
             Type.MERO_PORTION: Type.HOLO_PORTION,
             Type.HOLO_PORTION: Type.MERO_PORTION,
             Type.MERO_SUBSTANCE: Type.HOLO_SUBSTANCE,
@@ -301,9 +304,9 @@ class Synset:
             Type.ENTAILS: Type.IS_ENTAILED_BY,
             Type.IS_ENTAILED_BY: Type.ENTAILS,
             Type.DOMAIN_REGION: Type.HAS_DOMAIN_REGION,
-            #Type.HAS_DOMAIN_REGION: Type.DOMAIN_REGION,
+            Type.HAS_DOMAIN_REGION: Type.DOMAIN_REGION,
             Type.DOMAIN_TOPIC: Type.HAS_DOMAIN_TOPIC,
-            #Type.HAS_DOMAIN_TOPIC: Type.DOMAIN_TOPIC,
+            Type.HAS_DOMAIN_TOPIC: Type.DOMAIN_TOPIC,
             Type.EXEMPLIFIES: Type.IS_EXEMPLIFIED_BY,
             Type.IS_EXEMPLIFIED_BY: Type.EXEMPLIFIES,
             Type.ROLE: Type.INVOLVED,
@@ -399,12 +402,16 @@ ignored_symmetric_synset_relations: Set[Synset.Relation.Type] = {
     Synset.Relation.Type.CO_INSTRUMENT_RESULT
 }
 
+ignored_symmetric_synset_relations_in_plus: Set[Synset.Relation.Type] = {
+    Synset.Relation.Type.HOLO_MEMBER,
+    Synset.Relation.Type.HOLO_PART,
+}
+
 ignored_symmetric_sense_relations: Set[Sense.Relation.Type] = {
     Sense.Relation.Type.HAS_DOMAIN_REGION,
     Sense.Relation.Type.HAS_DOMAIN_TOPIC,
     Sense.Relation.Type.IS_EXEMPLIFIED_BY
 }
-
 
 class Pronunciation:
     """ Pronunciation of a lemma"""
