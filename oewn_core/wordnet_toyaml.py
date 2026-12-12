@@ -9,10 +9,11 @@ Author: Bernard Bou <1313ou@gmail.com> for rewrite and revamp
 #  Creative Commons 4 for original code
 #  GPL3 for rewrite
 
-from typing import Dict, List, Any
+from typing import Dict, List, Any, Optional
 
 import yaml
 
+from ids import is_sense_key, is_synset_id
 from oewn_core.wordnet import WordnetModel, Sense, Synset, Example, ignored_symmetric_sense_relations, ignored_symmetric_synset_relations
 
 az = 'abcdefghijklmnopqrstuvwxyz'
@@ -94,16 +95,28 @@ def synset_to_yaml(synset, synset_resolver=None, member_resolver=None) -> Dict[s
     return y
 
 
-def sense_relations_to_yaml(sense: Sense, sense_resolver=None) -> Dict[str, List[str]]:
+def sense_relations_to_yaml(sense: Sense,
+    sense_resolver: Optional[Dict[str, Sense]]=None,
+    synset_resolver: Optional[Dict[str, Synset]]=None
+) -> Dict[str, List[str]]:
     y: Dict[str, List[str]] = {}
     for r in sense.relations:
         t = Sense.Relation.OtherType(r.relation_type) if r.other_type else Sense.Relation.Type(r.relation_type)
         if t not in ignored_symmetric_sense_relations:
-            if sense_resolver and (r.target not in sense_resolver):
-                raise ValueError(f'Unresolved sense relation target {r.target} of type {t.value} in {sense.id}')
-            if check_resolved and sense_resolver and (
-                    r.target not in sense_resolver or sense_resolver[r.target] != r.resolved_target):
-                raise ValueError(f'Invalid sense relation resolved target {r.target} of type {t.value} in {sense.id}')
+            if is_sense_key(r.target):
+                if sense_resolver and (r.target not in sense_resolver):
+                    raise ValueError(f'Unresolved sense relation sense target {r.target} of type {t.value} in {sense.id}')
+                if check_resolved and sense_resolver and (
+                        r.target not in sense_resolver or sense_resolver[r.target] != r.resolved_target):
+                    raise ValueError(f'Invalid sense relation resolved sense target {r.target} of type {t.value} in {sense.id}')
+            elif is_synset_id(r.target):
+                if synset_resolver and (r.target not in synset_resolver):
+                    raise ValueError(f'Unresolved sense relation synset target {r.target} of type {t.value} in {sense.id}')
+                if check_resolved and synset_resolver and (
+                        r.target not in synset_resolver or synset_resolver[r.target] != r.resolved_target):
+                    raise ValueError(f'Invalid sense relation resolved synset target {r.target} of type {t.value} in {sense.id}')
+            else:
+                raise ValueError(f'Invalid sense relation target {r.target} of type {t.value} in {sense.id}')
             k: str = str(t.value)
             if k not in y:
                 y[k] = []
@@ -111,16 +124,28 @@ def sense_relations_to_yaml(sense: Sense, sense_resolver=None) -> Dict[str, List
     return y
 
 
-def synset_relations_to_yaml(synset: Synset, synset_resolver=None) -> Dict[str, List[str]]:
+def synset_relations_to_yaml(synset: Synset,
+    synset_resolver: Optional[Dict[str, Synset]]=None,
+    sense_resolver: Optional[Dict[str, Sense]]=None,
+) -> Dict[str, List[str]]:
     y: Dict[str, List[str]] = {}
     for r in synset.relations:
         t = Synset.Relation.Type(r.relation_type)
         if t not in ignored_symmetric_synset_relations:
-            if synset_resolver and r.target not in synset_resolver:
-                raise ValueError(f'Unresolved synset relation target {r.target} of type {t.value} in {synset.id}')
-            if check_resolved and synset_resolver and (
-                    r.target not in synset_resolver or synset_resolver[r.target] != r.resolved_target):
-                raise ValueError(f'Invalid synset relation resolved target {r.target} of type {t.value} in {synset.id}')
+            if is_synset_id(r.target):
+                if synset_resolver and r.target not in synset_resolver:
+                    raise ValueError(f'Unresolved synset relation synset target {r.target} of type {t.value} in {synset.id}')
+                if check_resolved and synset_resolver and (
+                        r.target not in synset_resolver or synset_resolver[r.target] != r.resolved_target):
+                    raise ValueError(f'Invalid synset relation resolved synset target {r.target} of type {t.value} in {synset.id}')
+            elif is_sense_key(r.target):
+                if sense_resolver and (r.target not in sense_resolver):
+                    raise ValueError(f'Unresolved synset relation sense target {r.target} of type {t.value} in {synset.id}')
+                if check_resolved and sense_resolver and (
+                        r.target not in sense_resolver or sense_resolver[r.target] != r.resolved_target):
+                    raise ValueError(f'Invalid synset relation resolved sense target {r.target} of type {t.value} in {synset.id}')
+            else:
+                raise ValueError(f'Invalid synset relation target {r.target} of type {t.value} in {synset.id}')
             k: str = str(t.value)
             if t.value not in y:
                 y[k] = []
