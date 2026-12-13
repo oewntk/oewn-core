@@ -44,7 +44,7 @@ class SynsetRelType(StrEnum):
         else:
             return False
 
-    def to_pos(self) -> Optional[str]:
+    def accepts_pos(self) -> Optional[str]:
         if self == SynsetRelType.Also:
             return 'nvars'
         elif self == SynsetRelType.Attribute:
@@ -173,25 +173,6 @@ class SynsetRelType(StrEnum):
         return None
 
 
-# The relation types that are never stored as such (`hyponym`, `holo_member`, ...): each
-# is the inverse of one that is. They can still be written in the YAML of the `separate`
-# names layout, see `Synset.inverse_rel_targets`.
-SYNSETREL_INVERSE_ONLY: set[SynsetRelType] = {
-    SynsetRelType.HasDomainRegion,
-    SynsetRelType.HasDomainTopic,
-    SynsetRelType.HoloLocation,
-    SynsetRelType.HoloMember,
-    SynsetRelType.HoloPart,
-    SynsetRelType.HoloPortion,
-    SynsetRelType.HoloSubstance,
-    SynsetRelType.Holonym,
-    SynsetRelType.Hyponym,
-    SynsetRelType.InstanceHyponym,
-    SynsetRelType.IsCausedBy,
-    SynsetRelType.IsEntailedBy,
-    SynsetRelType.IsExemplifiedBy, }
-
-
 class SenseRelType(StrEnum):
     Antonym = "antonym"
     Also = "also"
@@ -223,10 +204,10 @@ class SenseRelType(StrEnum):
     BodyPart = "body_part"
     Vehicle = "vehicle"
 
-    # The YAML key under which a sense lists the senses that have this relation to it: the
-    # existing inverse name where there is one (`has_domain_topic`, `is_exemplified_by`), else
-    # `is_<relation>_of` (`is_pertainym_of`). `None` for the symmetric relations, which are
-    # written on both senses.
+    # The YAML key under which a sense lists the senses that have this relation to it:
+    # the existing inverse name where there is one (`has_domain_topic`, `is_exemplified_by`),
+    # else `is_<relation>_of` (`is_pertainym_of`).
+    # None` for the symmetric relations, which are written on both senses.
     def inverse_key(self) -> Optional[str]:
         if self == SenseRelType.Participle:
             return "is_participle_of"
@@ -278,7 +259,7 @@ class SenseRelType(StrEnum):
     def allows_synset_target(self) -> bool:
         return True if self in [SenseRelType.DomainTopic, SenseRelType.DomainRegion, SenseRelType.Exemplifies, SenseRelType.Other] else False
 
-    def to_pos(self) -> Optional[str]:
+    def accepts_pos(self) -> Optional[str]:
         if self == SenseRelType.Antonym:
             return 'nvars'
         elif self == SenseRelType.Also:
@@ -338,7 +319,6 @@ class SenseRelType(StrEnum):
         return None
 
     # Get the inverse of the relation, for relations that are not directly stored
-
     def inverse(self) -> Optional[SenseRelType]:
         if self == SenseRelType.Antonym:
             return SenseRelType.Antonym
@@ -362,9 +342,10 @@ class SenseRelType(StrEnum):
             return SenseRelType.Collocation
         return None
 
-    # Whether this relation is stored as-is on the source sense (`true`), or
-    # must instead be stored as its canonical inverse with source/target swapped
-    # (`false`) - the OEWN format only persists a subset of relation kinds.
+    # Whether this relation
+    # - is stored as-is on the source sense (`true`), or
+    # - must instead be stored as its canonical inverse with source/target swapped (`false`)
+    # the OEWN format only persists a subset of relation kinds.
     def to_canonical(self) -> Tuple[bool, SenseRelType]:
         if self == SenseRelType.HasDomainTopic:
             return False, SenseRelType.DomainTopic
@@ -376,10 +357,28 @@ class SenseRelType(StrEnum):
             return True, self
 
 
+# The relation types that are never stored as such (`hyponym`, `holo_member`, ...):
+# each is the inverse of one that is.
+# They can still be written in the YAML of the `separate` names layout, see `Synset.inverse_rel_targets`.
+SYNSET_RELATION_INVERSE_ONLY: set[SynsetRelType] = {
+    SynsetRelType.HasDomainRegion,
+    SynsetRelType.HasDomainTopic,
+    SynsetRelType.HoloLocation,
+    SynsetRelType.HoloMember,
+    SynsetRelType.HoloPart,
+    SynsetRelType.HoloPortion,
+    SynsetRelType.HoloSubstance,
+    SynsetRelType.Holonym,
+    SynsetRelType.Hyponym,
+    SynsetRelType.InstanceHyponym,
+    SynsetRelType.IsCausedBy,
+    SynsetRelType.IsEntailedBy,
+    SynsetRelType.IsExemplifiedBy, }
+
 # The sense relations that are not their own inverse. In the YAML of the `separate`
 # names layout the sense a relation points at lists the senses that have it under the
 # key `inverse_key()` gives.
-HAS_INVERSE_KEY = {
+SENSE_RELATION_HAS_INVERSE_KEY = {
     SenseRelType.Participle,
     SenseRelType.Pertainym,
     SenseRelType.DomainTopic,
