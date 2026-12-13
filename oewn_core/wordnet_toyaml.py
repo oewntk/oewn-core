@@ -20,9 +20,9 @@ from oewn_core.wordnet import (
     Sense,
     Synset,
     Example,
-    redundant_symmetric_sense_relations,
-    redundant_symmetric_synset_relations,
-    redundant_symmetric_synset_relations_in_names,
+    ignored_symmetric_sense_relations,
+    ignored_symmetric_synset_relations,
+    ignored_symmetric_synset_relations_in_names,
 )
 
 az = 'abcdefghijklmnopqrstuvwxyz'
@@ -128,7 +128,7 @@ def sense_relations_to_yaml(
     y: Dict[str, List[str]] = {}
     for r in sense.relations:
         t = Sense.Relation.OtherType(r.relation_type) if r.other_type else Sense.Relation.Type(r.relation_type)
-        kept = t not in redundant_symmetric_sense_relations
+        kept = t not in ignored_symmetric_sense_relations
         if kept:
             if is_sense_key(r.target):
                 if sense_resolver and (r.target not in sense_resolver):
@@ -159,7 +159,7 @@ def synset_relations_to_yaml(
     y: Dict[str, List[str]] = {}
     for r in synset.relations:
         t = Synset.Relation.Type(r.relation_type)
-        kept = (t not in redundant_symmetric_synset_relations_in_names) if synset.nvare == 'e' else (t not in redundant_symmetric_synset_relations)
+        kept = (t not in ignored_symmetric_synset_relations_in_names) if synset.nvare == 'e' else (t not in ignored_symmetric_synset_relations)
         if kept:
             if is_synset_id(r.target):
                 if synset_resolver and r.target not in synset_resolver:

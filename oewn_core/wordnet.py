@@ -340,7 +340,7 @@ class Synset:
             self.resolved_target = None  # restore o a default or None value
 
 
-redundant_symmetric_synset_relations: Set[Synset.Relation.Type] = {
+ignored_symmetric_synset_relations: Set[Synset.Relation.Type] = {
     Synset.Relation.Type.HYPONYM,
     Synset.Relation.Type.INSTANCE_HYPONYM,
 
@@ -358,13 +358,13 @@ redundant_symmetric_synset_relations: Set[Synset.Relation.Type] = {
     Synset.Relation.Type.HAS_DOMAIN_TOPIC,
 }
 
-redundant_symmetric_synset_relations_in_names: Set[Synset.Relation.Type] = set()
+ignored_symmetric_synset_relations_in_names: Set[Synset.Relation.Type] = set()
 # {
 #    #Synset.Relation.Type.HOLO_MEMBER,
 #    #Synset.Relation.Type.HOLO_PART,
 # }
 
-redundant_symmetric_sense_relations: Set[Sense.Relation.Type] = {
+ignored_symmetric_sense_relations: Set[Sense.Relation.Type] = {
     Sense.Relation.Type.HAS_DOMAIN_REGION,
     Sense.Relation.Type.HAS_DOMAIN_TOPIC,
     Sense.Relation.Type.IS_EXEMPLIFIED_BY,
@@ -513,7 +513,7 @@ class WordnetModel:
                 t = Sense.Relation.Type(r.relation_type)
                 if t in Sense.Relation.inverses:
                     inv_t = Sense.Relation.inverses[t]
-                    if inv_t != t and t not in redundant_symmetric_sense_relations:
+                    if inv_t != t and t not in ignored_symmetric_sense_relations:
                         if is_sense_key(r.target):
                             target_sense = self.sense_resolver[r.target]
                             if not target_sense:
@@ -538,7 +538,7 @@ class WordnetModel:
             t = Synset.Relation.Type(r.relation_type)
             if t in Synset.Relation.inverses:
                 inv_t = Synset.Relation.inverses[t]
-                if inv_t != t and t not in redundant_symmetric_synset_relations:
+                if inv_t != t and t not in ignored_symmetric_synset_relations:
                     if is_synset_id(r.target):
                         target_synset = self.synset_resolver[r.target]
                         if not target_synset:
