@@ -137,6 +137,13 @@ class Sense:
             BODY_PART = 'body_part'
             VEHICLE = 'vehicle'
 
+        other_inverses: Dict[OtherType, OtherType] = {
+            OtherType.AGENT: OtherType.IS_AGENT_OF,
+            OtherType.IS_AGENT_OF: OtherType.AGENT,
+            OtherType.EVENT: OtherType.IS_EVENT_OF,
+            OtherType.IS_EVENT_OF: OtherType.EVENT,
+        }
+
         def __init__(self, target, relation_type, other_type=False) -> None:
             self.target: str = target
             self.resolved_target: Optional[Sense] = None
