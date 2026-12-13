@@ -12,7 +12,6 @@
       <excludeFolder url="file://$MODULE_DIR$/data-in" />
       <excludeFolder url="file://$MODULE_DIR$/data-out" />
       <excludeFolder url="file://$MODULE_DIR$/data-yaml-out" />
-      <excludeFolder url="file://$MODULE_DIR$/data1-xml-in" />
       <excludeFolder url="file://$MODULE_DIR$/data1-xml-out" />
       <excludeFolder url="file://$MODULE_DIR$/upstream" />
       <excludeFolder url="file://$MODULE_DIR$/data-pickle" />
@@ -34,6 +33,8 @@
       <excludeFolder url="file://$MODULE_DIR$/data-pr_adv" />
       <excludeFolder url="file://$MODULE_DIR$/data-pr_adv0" />
       <excludeFolder url="file://$MODULE_DIR$/data-pr_rel" />
+      <excludeFolder url="file://$MODULE_DIR$/data-in-xml" />
+      <excludeFolder url="file://$MODULE_DIR$/data-out-xml" />
     </content>
     <orderEntry type="jdk" jdkName="$MODULE_DIR$/.venv" jdkType="Python SDK" />
     <orderEntry type="sourceFolder" forTests="false" />
