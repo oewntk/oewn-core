@@ -1,6 +1,6 @@
 import unittest
 
-from rels import SenseRelType, HAS_INVERSE_KEY
+from rels import SenseRelType, SENSE_RELATION_HAS_INVERSE_KEY
 
 
 class RelsTestCase(unittest.TestCase):
@@ -18,12 +18,12 @@ class RelsTestCase(unittest.TestCase):
         # a symmetric relation is its own inverse
         for rel in [SenseRelType.Antonym, SenseRelType.Derivation, SenseRelType.Similar, SenseRelType.Also, SenseRelType.Collocation]:
             self.assertEqual(rel.inverse_key(), None)
-            self.assertFalse(rel in HAS_INVERSE_KEY)
+            self.assertFalse(rel in SENSE_RELATION_HAS_INVERSE_KEY)
 
     def test_uniqueness(self):
         # every key is distinct
-        keys = set(map(lambda r: r.inverse_key(), HAS_INVERSE_KEY))
-        self.assertEqual(len(keys), len(HAS_INVERSE_KEY))
+        keys = set(map(lambda r: r.inverse_key(), SENSE_RELATION_HAS_INVERSE_KEY))
+        self.assertEqual(len(keys), len(SENSE_RELATION_HAS_INVERSE_KEY))
 
 
 if __name__ == '__main__':
