@@ -359,10 +359,10 @@ redundant_symmetric_synset_relations: Set[Synset.Relation.Type] = {
 }
 
 redundant_symmetric_synset_relations_in_names: Set[Synset.Relation.Type] = set()
-#{
+# {
 #    #Synset.Relation.Type.HOLO_MEMBER,
 #    #Synset.Relation.Type.HOLO_PART,
-#}
+# }
 
 redundant_symmetric_sense_relations: Set[Sense.Relation.Type] = {
     Sense.Relation.Type.HAS_DOMAIN_REGION,
