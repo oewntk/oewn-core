@@ -358,16 +358,16 @@ ignored_symmetric_synset_relations: Set[Synset.Relation.Type] = {
     Synset.Relation.Type.HAS_DOMAIN_TOPIC,
 }
 
-ignored_symmetric_synset_relations_in_names: Set[Synset.Relation.Type] = set()
-# {
-#    #Synset.Relation.Type.HOLO_MEMBER,
-#    #Synset.Relation.Type.HOLO_PART,
-# }
+ignored_symmetric_synset_relations_in_names: Set[Synset.Relation.Type] = { # set()
+   Synset.Relation.Type.HOLO_MEMBER,
+   Synset.Relation.Type.HOLO_PART,
+}
 
 ignored_symmetric_sense_relations: Set[Sense.Relation.Type] = {
     Sense.Relation.Type.HAS_DOMAIN_REGION,
     Sense.Relation.Type.HAS_DOMAIN_TOPIC,
     Sense.Relation.Type.IS_EXEMPLIFIED_BY,
+    Sense.Relation.Type.PERTAINYM,
 }
 
 
