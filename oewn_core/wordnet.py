@@ -110,6 +110,8 @@ class Sense:
             Type.HAS_DOMAIN_TOPIC: Type.DOMAIN_TOPIC,
             Type.EXEMPLIFIES: Type.IS_EXEMPLIFIED_BY,
             Type.IS_EXEMPLIFIED_BY: Type.EXEMPLIFIES,
+            Type.PERTAINYM: Type.IS_PERTAINYM_OF,
+            Type.IS_PERTAINYM_OF: Type.PERTAINYM,
             Type.ANTONYM: Type.ANTONYM,
             Type.SIMILAR: Type.SIMILAR,
             Type.COLLOCATION: Type.COLLOCATION,
