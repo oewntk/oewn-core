@@ -9,9 +9,9 @@ Author: Bernard Bou <1313ou@gmail.com> for rewrite and revamp
 #  Creative Commons 4 for original code
 #  GPL3 for rewrite
 
+from collections import defaultdict
 from enum import StrEnum, Enum
 from typing import Any, Optional, Tuple, List, Dict, Set, Generator
-from collections import defaultdict
 
 from ids import is_sense_key, is_synset_id
 
