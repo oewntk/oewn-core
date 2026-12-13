@@ -367,8 +367,9 @@ redundant_symmetric_synset_relations_in_names: Set[Synset.Relation.Type] = set()
 redundant_symmetric_sense_relations: Set[Sense.Relation.Type] = {
     Sense.Relation.Type.HAS_DOMAIN_REGION,
     Sense.Relation.Type.HAS_DOMAIN_TOPIC,
-    Sense.Relation.Type.IS_EXEMPLIFIED_BY
+    Sense.Relation.Type.IS_EXEMPLIFIED_BY,
 }
+
 
 class Pronunciation:
     """ Pronunciation of a lemma"""
