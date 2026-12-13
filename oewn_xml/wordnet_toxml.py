@@ -13,6 +13,7 @@ import uuid
 from datetime import datetime
 from typing import List, Dict, Tuple
 
+from ids import is_sense_key, is_synset_id
 from oewn_core.wordnet import WordnetModel, Sense, Entry, Synset, Pronunciation, Example, VerbFrame
 from oewn_xml.wordnet_xml import to_xml_sense_id, to_xml_synset_id, escape_xml_lit, to_xml_entry_id
 
@@ -30,7 +31,8 @@ def lexicon_to_xml(wn: WordnetModel, out, comments=None) -> None:
     out.write('<?xml version="1.0" encoding="UTF-8"?>\n')
     out.write('<!DOCTYPE LexicalResource SYSTEM "https://globalwordnet.github.io/schemas/WN-LMF-1.1.dtd">\n')
     out.write('<LexicalResource xmlns:dc="https://globalwordnet.github.io/schemas/dc/">\n')
-    out.write(f"""{I * 1}<Lexicon id="{wn.id}"
+    out.write(
+        f"""{I * 1}<Lexicon id="{wn.id}"
         label="{wn.label}"
         language="{wn.language}"
         email="{wn.email}"
@@ -38,7 +40,8 @@ def lexicon_to_xml(wn: WordnetModel, out, comments=None) -> None:
         version="{wn.version}"
         url="{wn.url}"
         dc:identifier="{uuid.uuid4()}"
-        dc:date="{datetime.now().strftime("%Y-%m-%d %H:%M")}">\n""")
+        dc:date="{datetime.now().strftime("%Y-%m-%d %H:%M")}">\n"""
+    )
     for entry in sorted(wn.entries, key=lambda e: make_entry_id_from_entry(e)):  # key=lambda e: e.lemma):
         entry_to_xml(entry, out, comments)
     for synset in sorted(wn.synsets, key=lambda ss: ss.id):
@@ -151,7 +154,8 @@ def usage_to_xml(usage: str, out) -> None:
 
 def synset_relation_to_xml(synset_relation: Synset.Relation, out, comments):
     r = synset_relation.relation_type
-    t = to_xml_synset_id(synset_relation.target)
+    t = to_xml_sense_id(synset_relation.target) if is_sense_key(synset_relation.target) else (
+        to_xml_synset_id(synset_relation.target) if is_synset_id(synset_relation.target) else None)
     out.write(f'{I * 3}<SynsetRelation relType="{r}" target="{t}"/>')
     if comments and synset_relation.target in comments:
         out.write(f' <!-- {comments[synset_relation.target]} -->')
@@ -159,8 +163,9 @@ def synset_relation_to_xml(synset_relation: Synset.Relation, out, comments):
 
 
 def sense_relation_to_xml(sense_relation: Sense.Relation, out, comments):
-    t = to_xml_sense_id(sense_relation.target)
     r = sense_relation.relation_type
+    t = to_xml_sense_id(sense_relation.target) if is_sense_key(sense_relation.target) else (
+        to_xml_synset_id(sense_relation.target) if is_synset_id(sense_relation.target) else None)
     o = sense_relation.other_type
     if o:
         out.write(f'{I * 4}<SenseRelation relType="other" target="{t}" dc:type="{r}"/>')
