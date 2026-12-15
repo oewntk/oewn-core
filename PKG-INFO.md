@@ -68,7 +68,7 @@ The resolved entities are stored as **resolved_*** class members in the object.
 
 ## Late extension
 
-Optional extension of relation sets with the addition of inverse relations (if inversable) is possible at a later stage, if
+Optional extension of relation sets with the addition of inverse relations (if invertible) is possible at a later stage, if
 needed.
 
 ## Packages
@@ -138,7 +138,8 @@ def main() -> None:
     browse(wn)
 ```
 Note that loading uses the _resolve=True_ parameter so that reference resolution is done once and for all, 
-at an early stage, and _resolved_*_ fields can be used, saving you the trouble of having to look up for ID reference.
+at an early stage, and _resolved_*_ fields can be used.
+Using resolved_* fields save you the trouble of having to look up for ID reference.
 
 **How to browse**:
 ```
