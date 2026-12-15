@@ -13,7 +13,7 @@ import uuid
 from datetime import datetime
 from typing import List, Dict, Tuple
 
-from ids import is_sense_key, is_synset_id
+from oewn_core.ids import is_sense_key, is_synset_id
 from oewn_core.wordnet import WordnetModel, Sense, Entry, Synset, Pronunciation, Example, VerbFrame
 from oewn_xml.wordnet_xml import to_xml_sense_id, to_xml_synset_id, escape_xml_lit, to_xml_entry_id
 

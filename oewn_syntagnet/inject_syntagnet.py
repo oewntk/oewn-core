@@ -72,16 +72,17 @@ def inject_syntagnet_to_model(wn: WordnetModel, syntagnet: str, two_ways: bool =
                             # print(f"add {sk2}-{t}->{sk1}")
                             sense2.relations.append(Sense.Relation(sk1, t))
                             count += 1
+
+                            sense2.relations = list(sorted(set(sense2.relations), key=lambda r: (r.relation_type, r.target)))
                 else:
                     print(f'{sk2} target not resolvable in collocation {sk1}-{sk2}', file=sys.stderr)
                     fails += 1
 
+                sense1.relations = list(sorted(set(sense1.relations), key=lambda r: (r.relation_type, r.target)))
+
             else:
                 print(f'{sk1} source not resolvable in collocation for {sk1}', file=sys.stderr)
                 fails += 1
-            sense1.relations = list(sorted(set(sense1.relations), key=lambda r: (r.relation_type, r.target)))
-            if two_ways:
-                sense2.relations = list(sorted(set(sense2.relations), key=lambda r: (r.relation_type, r.target)))
 
     return count, fails
 

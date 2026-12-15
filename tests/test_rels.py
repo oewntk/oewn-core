@@ -1,6 +1,6 @@
 import unittest
 
-from rels import SenseRelType, SENSE_RELATION_HAS_INVERSE_KEY
+from oewn_core.rels import SenseRelType, SENSE_RELATION_HAS_INVERSE_KEY
 
 
 class RelsTestCase(unittest.TestCase):

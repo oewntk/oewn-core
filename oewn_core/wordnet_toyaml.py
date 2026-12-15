@@ -13,7 +13,7 @@ from typing import Dict, List, Any, Optional, Tuple
 
 import yaml
 
-from ids import is_sense_key, is_synset_id
+from oewn_core.ids import is_sense_key, is_synset_id
 from oewn_core.wordnet import (
     WordnetModel,
     Entry,

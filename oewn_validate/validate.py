@@ -16,7 +16,7 @@ import sys
 from collections import Counter
 from typing import Dict, Pattern, Tuple
 
-from ids import is_synset_id, is_sense_key
+from oewn_core.ids import is_synset_id, is_sense_key
 from oewn_core.wordnet import Entry, Synset, Sense, PartOfSpeech, WordnetModel
 
 do_not_break_on_error: bool = False
@@ -399,9 +399,9 @@ def check_sense_relations(wn: WordnetModel, sense: Sense) -> None:
         # resolve target
         try:
             if is_synset_id(r.target):
-                _: Synset = wn.synset_resolver[r.target]
+                _ = wn.synset_resolver[r.target]
             elif is_sense_key(r.target):
-                _: Sense = wn.sense_resolver[r.target]
+                _ = wn.sense_resolver[r.target]
             else:
                 raise ValueError(f'Illegal target {r.target} in sense relation {r} of {synset}')
         except KeyError as _:

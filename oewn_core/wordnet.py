@@ -13,7 +13,7 @@ from collections import defaultdict
 from enum import StrEnum, Enum
 from typing import Any, Optional, Tuple, List, Dict, Generator
 
-from ids import is_sense_key, is_synset_id
+from oewn_core.ids import is_sense_key, is_synset_id
 
 
 class Entry:

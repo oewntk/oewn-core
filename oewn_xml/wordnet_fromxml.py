@@ -100,6 +100,8 @@ class SAXParser(ContentHandler):
             self.synset.wikidata = attrs.get('dc:subject')
             self.synset.source = attrs.get('dc:source')
         elif name == 'Lemma':
+            if self.entry is None:
+                raise ValueError("Encountered Lemma outside LexicalEntry")
             self.entry.lemma = attrs['writtenForm']
             self.entry.pos = attrs['partOfSpeech']
         elif name == 'Form':
