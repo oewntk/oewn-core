@@ -7,8 +7,6 @@ from typing import Annotated, Any, ClassVar, Generator, Literal, Optional, Union
 Enum: type[enum.Enum]
 StrEnum: type[enum.StrEnum]
 defaultdict: type[collections.defaultdict]
-ignored_symmetric_sense_relations: set[Sense.Relation.Type]
-ignored_symmetric_synset_relations: set[Synset.Relation.Type]
 
 class Entry:
     __doc__: str

@@ -20,9 +20,6 @@ from oewn_core.wordnet import (
     Sense,
     Synset,
     Example,
-    ignored_symmetric_sense_relations,
-    ignored_symmetric_synset_relations,
-    ignored_symmetric_synset_relations_in_names,
 )
 
 az = 'abcdefghijklmnopqrstuvwxyz'
@@ -128,26 +125,24 @@ def sense_relations_to_yaml(
     y: Dict[str, List[str]] = {}
     for r in sense.relations:
         t = Sense.Relation.OtherType(r.relation_type) if r.other_type else Sense.Relation.Type(r.relation_type)
-        kept = t not in ignored_symmetric_sense_relations
-        if kept:
-            if is_sense_key(r.target):
-                if sense_resolver and (r.target not in sense_resolver):
-                    raise ValueError(f'Unresolved sense relation sense target {r.target} of type {t.value} in {sense.id}')
-                if check_resolved and sense_resolver and (
-                        r.target not in sense_resolver or sense_resolver[r.target] != r.resolved_target):
-                    raise ValueError(f'Invalid sense relation resolved sense target {r.target} of type {t.value} in {sense.id}')
-            elif is_synset_id(r.target):
-                if synset_resolver and (r.target not in synset_resolver):
-                    raise ValueError(f'Unresolved sense relation synset target {r.target} of type {t.value} in {sense.id}')
-                if check_resolved and synset_resolver and (
-                        r.target not in synset_resolver or synset_resolver[r.target] != r.resolved_target):
-                    raise ValueError(f'Invalid sense relation resolved synset target {r.target} of type {t.value} in {sense.id}')
-            else:
-                raise ValueError(f'Invalid sense relation target {r.target} of type {t.value} in {sense.id}')
-            k: str = str(t.value)
-            if k not in y:
-                y[k] = []
-            y[k].append(r.target)
+        if is_sense_key(r.target):
+            if sense_resolver and (r.target not in sense_resolver):
+                raise ValueError(f'Unresolved sense relation sense target {r.target} of type {t.value} in {sense.id}')
+            if check_resolved and sense_resolver and (
+                    r.target not in sense_resolver or sense_resolver[r.target] != r.resolved_target):
+                raise ValueError(f'Invalid sense relation resolved sense target {r.target} of type {t.value} in {sense.id}')
+        elif is_synset_id(r.target):
+            if synset_resolver and (r.target not in synset_resolver):
+                raise ValueError(f'Unresolved sense relation synset target {r.target} of type {t.value} in {sense.id}')
+            if check_resolved and synset_resolver and (
+                    r.target not in synset_resolver or synset_resolver[r.target] != r.resolved_target):
+                raise ValueError(f'Invalid sense relation resolved synset target {r.target} of type {t.value} in {sense.id}')
+        else:
+            raise ValueError(f'Invalid sense relation target {r.target} of type {t.value} in {sense.id}')
+        k: str = str(t.value)
+        if k not in y:
+            y[k] = []
+        y[k].append(r.target)
     return y
 
 
@@ -159,26 +154,24 @@ def synset_relations_to_yaml(
     y: Dict[str, List[str]] = {}
     for r in synset.relations:
         t = Synset.Relation.Type(r.relation_type)
-        kept = (t not in ignored_symmetric_synset_relations_in_names) if synset.nvare == 'e' else (t not in ignored_symmetric_synset_relations)
-        if kept:
-            if is_synset_id(r.target):
-                if synset_resolver and r.target not in synset_resolver:
-                    raise ValueError(f'Unresolved synset relation synset target {r.target} of type {t.value} in {synset.id}')
-                if check_resolved and synset_resolver and (
-                        r.target not in synset_resolver or synset_resolver[r.target] != r.resolved_target):
-                    raise ValueError(f'Invalid synset relation resolved synset target {r.target} of type {t.value} in {synset.id}')
-            elif is_sense_key(r.target):
-                if sense_resolver and (r.target not in sense_resolver):
-                    raise ValueError(f'Unresolved synset relation sense target {r.target} of type {t.value} in {synset.id}')
-                if check_resolved and sense_resolver and (
-                        r.target not in sense_resolver or sense_resolver[r.target] != r.resolved_target):
-                    raise ValueError(f'Invalid synset relation resolved sense target {r.target} of type {t.value} in {synset.id}')
-            else:
-                raise ValueError(f'Invalid synset relation target {r.target} of type {t.value} in {synset.id}')
-            k: str = str(t.value)
-            if t.value not in y:
-                y[k] = []
-            y[k].append(r.target)
+        if is_synset_id(r.target):
+            if synset_resolver and r.target not in synset_resolver:
+                raise ValueError(f'Unresolved synset relation synset target {r.target} of type {t.value} in {synset.id}')
+            if check_resolved and synset_resolver and (
+                    r.target not in synset_resolver or synset_resolver[r.target] != r.resolved_target):
+                raise ValueError(f'Invalid synset relation resolved synset target {r.target} of type {t.value} in {synset.id}')
+        elif is_sense_key(r.target):
+            if sense_resolver and (r.target not in sense_resolver):
+                raise ValueError(f'Unresolved synset relation sense target {r.target} of type {t.value} in {synset.id}')
+            if check_resolved and sense_resolver and (
+                    r.target not in sense_resolver or sense_resolver[r.target] != r.resolved_target):
+                raise ValueError(f'Invalid synset relation resolved sense target {r.target} of type {t.value} in {synset.id}')
+        else:
+            raise ValueError(f'Invalid synset relation target {r.target} of type {t.value} in {synset.id}')
+        k: str = str(t.value)
+        if t.value not in y:
+            y[k] = []
+        y[k].append(r.target)
     return y
 
 

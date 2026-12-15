@@ -10,8 +10,6 @@ Synset: type[oewn_core.wordnet.Synset]
 WordnetModel: type[oewn_core.wordnet.WordnetModel]
 az: str
 check_resolved: bool
-ignored_symmetric_sense_relations: set[oewn_core.wordnet.Sense.Relation.Type]
-ignored_symmetric_synset_relations: set[oewn_core.wordnet.Synset.Relation.Type]
 
 def entry_to_yaml(entry, sense_resolver = ...) -> dict[str, Any]: ...
 def example_to_yaml(example: Union[str, oewn_core.wordnet.Example]) -> Union[str, dict[str, str]]: ...

@@ -11,7 +11,7 @@ Author: Bernard Bou <1313ou@gmail.com> for rewrite and revamp
 
 from collections import defaultdict
 from enum import StrEnum, Enum
-from typing import Any, Optional, Tuple, List, Dict, Set, Generator
+from typing import Any, Optional, Tuple, List, Dict, Generator
 
 from ids import is_sense_key, is_synset_id
 
@@ -300,34 +300,29 @@ class Synset:
             self.resolved_target = None  # restore o a default or None value
 
 
-ignored_symmetric_synset_relations: Set[Synset.Relation.Type] = {
-    Synset.Relation.Type.HYPONYM,
-    Synset.Relation.Type.INSTANCE_HYPONYM,
+# ignored_symmetric_synset_relations: Set[Synset.Relation.Type] = {
+#     Synset.Relation.Type.HYPONYM,
+#     Synset.Relation.Type.INSTANCE_HYPONYM,
+#
+#     Synset.Relation.Type.HOLONYM,
+#     Synset.Relation.Type.HOLO_LOCATION,
+#     Synset.Relation.Type.HOLO_MEMBER,
+#     Synset.Relation.Type.HOLO_PART,
+#     Synset.Relation.Type.HOLO_PORTION,
+#     Synset.Relation.Type.HOLO_SUBSTANCE,
+#
+#     Synset.Relation.Type.IS_ENTAILED_BY,
+#     Synset.Relation.Type.IS_CAUSED_BY,
+#     Synset.Relation.Type.IS_EXEMPLIFIED_BY,
+#     Synset.Relation.Type.HAS_DOMAIN_REGION,
+#     Synset.Relation.Type.HAS_DOMAIN_TOPIC,
+# }
 
-    Synset.Relation.Type.HOLONYM,
-    Synset.Relation.Type.HOLO_LOCATION,
-    Synset.Relation.Type.HOLO_MEMBER,
-    Synset.Relation.Type.HOLO_PART,
-    Synset.Relation.Type.HOLO_PORTION,
-    Synset.Relation.Type.HOLO_SUBSTANCE,
-
-    Synset.Relation.Type.IS_ENTAILED_BY,
-    Synset.Relation.Type.IS_CAUSED_BY,
-    Synset.Relation.Type.IS_EXEMPLIFIED_BY,
-    Synset.Relation.Type.HAS_DOMAIN_REGION,
-    Synset.Relation.Type.HAS_DOMAIN_TOPIC,
-}
-
-ignored_symmetric_synset_relations_in_names: Set[Synset.Relation.Type] = { # set()
-   Synset.Relation.Type.HOLO_MEMBER,
-   Synset.Relation.Type.HOLO_PART,
-}
-
-ignored_symmetric_sense_relations: Set[Sense.Relation.Type] = {
-    Sense.Relation.Type.HAS_DOMAIN_REGION,
-    Sense.Relation.Type.HAS_DOMAIN_TOPIC,
-    Sense.Relation.Type.IS_EXEMPLIFIED_BY,
-}
+# ignored_symmetric_sense_relations: Set[Sense.Relation.Type] = {
+#     Sense.Relation.Type.HAS_DOMAIN_REGION,
+#     Sense.Relation.Type.HAS_DOMAIN_TOPIC,
+#     Sense.Relation.Type.IS_EXEMPLIFIED_BY,
+# }
 
 
 class Pronunciation:
@@ -472,13 +467,15 @@ class WordnetModel:
                 t = Sense.Relation.Type(r.relation_type)
                 if t in Sense.Relation.inverses:
                     inv_t = Sense.Relation.inverses[t]
-                    if inv_t != t and t not in ignored_symmetric_sense_relations:
+                    if inv_t != t:
                         if is_sense_key(r.target):
                             target_sense = self.sense_resolver[r.target]
                             if not target_sense:
                                 raise ValueError(f'Unresolved sense target {r.target} in relation of type {t} in sense {sense.id}')
-                            if not any(r2 for r2 in target_sense.relations if
-                                       r2.target == sense.id and not r2.other_type and Sense.Relation.Type(r2.relation_type) == inv_t):
+                            if not any(
+                                    r2 for r2 in target_sense.relations if
+                                    r2.target == sense.id and not r2.other_type and Sense.Relation.Type(r2.relation_type) == inv_t
+                            ):
                                 target_sense.relations.append(Sense.Relation(sense.id, inv_t.value))
                         elif is_synset_id(r.target):
                             target_synset = self.synset_resolver[r.target]
@@ -497,7 +494,7 @@ class WordnetModel:
             t = Synset.Relation.Type(r.relation_type)
             if t in Synset.Relation.inverses:
                 inv_t = Synset.Relation.inverses[t]
-                if inv_t != t and t not in ignored_symmetric_synset_relations:
+                if inv_t != t:
                     if is_synset_id(r.target):
                         target_synset = self.synset_resolver[r.target]
                         if not target_synset:
