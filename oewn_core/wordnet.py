@@ -11,7 +11,7 @@ Author: Bernard Bou <1313ou@gmail.com> for rewrite and revamp
 
 from collections import defaultdict
 from enum import StrEnum, Enum
-from typing import Any, Optional, Tuple, List, Dict, Generator
+from typing import Any, Optional, Tuple, List, Dict, Generator, Union
 
 from oewn_core.ids import is_sense_key, is_synset_id
 
@@ -146,7 +146,7 @@ class Sense:
 
         def __init__(self, target, relation_type, other_type=False) -> None:
             self.target: str = target
-            self.resolved_target: Optional[Sense] = None
+            self.resolved_target: Optional[Union[Sense, Synset]] = None
             self.relation_type: str = relation_type
             self.other_type: bool = other_type
 
@@ -280,7 +280,7 @@ class Synset:
 
         def __init__(self, target, relation_type) -> None:
             self.target: str = target
-            self.resolved_target: Optional[Synset] = None
+            self.resolved_target: Optional[Union[Synset, Sense]] = None
             self.relation_type: str = relation_type
 
         def __str__(self) -> str:
@@ -513,6 +513,45 @@ class WordnetModel:
                     else:
                         raise ValueError(f'Invalid target {r.target} in relation of type {t} in synset {synset.id}')
 
+    def resolve_target(self, target: str):
+        """
+        Resolve relation target
+        :param target: target id
+        :return: sense or synset
+        """
+        if is_synset_id(target):
+            return self.synset_resolver[target]
+        elif is_sense_key(target):
+            return self.sense_resolver[target]
+        else:
+            raise ValueError(f'Invalid relation target {target}')
+
+    def resolve_target_as_synset(self, target: str) -> Synset:
+        """
+        Resolve relation target as synset (expect a synset)
+        :param target: target id
+        :return: synset
+        :except: value error uf it is not a synset
+        """
+        resolved = self.synset_resolver.get(target)
+        if resolved:
+            return resolved
+        else:
+            raise ValueError(f'Invalid relation target {target}, synset expected')
+
+    def resolve_target_as_sense(self, target: str) -> Sense:
+        """
+        Resolve relation target as sense (expect a sense)
+        :param target: target id
+        :return: sense
+        :except: value error uf it's not a sense
+        """
+        resolved = self.sense_resolver.get(target)
+        if resolved:
+            return resolved
+        else:
+            raise ValueError(f'Invalid relation target {target}, sense expected')
+
     def resolve(self) -> None:
         """
         Resolve model internal cross-references.
@@ -534,7 +573,7 @@ class WordnetModel:
 
             for r in s.relations:
                 # resolve relation target reference in sense relation
-                r.resolved_target = self.sense_resolver[r.target]
+                r.resolved_target = self.resolve_target(r.target)
 
         for ss in self.synsets:
             # resolve member references in synset
@@ -542,7 +581,7 @@ class WordnetModel:
 
             for r in ss.relations:
                 # resolve relation target reference in synset relation
-                r.resolved_target = self.synset_resolver[r.target]
+                r.resolved_target = self.resolve_target(r.target)
 
     def stale(self) -> None:
         """
