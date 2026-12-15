@@ -21,7 +21,6 @@
       <excludeFolder url="file://$MODULE_DIR$/build" />
       <excludeFolder url="file://$MODULE_DIR$/dist" />
       <excludeFolder url="file://$MODULE_DIR$/oewn_core.egg-info" />
-      <excludeFolder url="file://$MODULE_DIR$/data-x" />
       <excludeFolder url="file://$MODULE_DIR$/data-in-test" />
       <excludeFolder url="file://$MODULE_DIR$/data-out-augmented" />
       <excludeFolder url="file://$MODULE_DIR$/data-out-test" />
@@ -35,6 +34,8 @@
       <excludeFolder url="file://$MODULE_DIR$/data-pr_rel" />
       <excludeFolder url="file://$MODULE_DIR$/data-in-xml" />
       <excludeFolder url="file://$MODULE_DIR$/data-out-xml" />
+      <excludeFolder url="file://$MODULE_DIR$/data-in-syntagnet" />
+      <excludeFolder url="file://$MODULE_DIR$/data-out-syntagnet" />
     </content>
     <orderEntry type="jdk" jdkName="$MODULE_DIR$/.venv" jdkType="Python SDK" />
     <orderEntry type="sourceFolder" forTests="false" />
