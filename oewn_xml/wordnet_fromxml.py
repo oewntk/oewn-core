@@ -232,7 +232,7 @@ def load_core(wordnet_file) -> WordnetModel:
         return sax_parser.get_parsed()
 
 
-def load(home: str, extend: bool = True, resolve: bool = False, verbose: bool = False) -> WordnetModel:
+def load(home: str, extend: bool = False, resolve: bool = False, verbose: bool = False) -> WordnetModel:
     if verbose:
         print(f'loading from XML in {home}')
     wn: WordnetModel = load_core(home)

@@ -30,7 +30,7 @@ def load_pickle(home: str, file='wn.pickle') -> WordnetModel:
         return pickle.load(out)
 
 
-def load(home: str, file='oewn.pickle', extend: bool = True, resolve: bool = False, verbose: bool = False) -> WordnetModel:
+def load(home: str, file='oewn.pickle', extend: bool = False, resolve: bool = False, verbose: bool = False) -> WordnetModel:
     """
     Load model from pickle file in home directory
     :param home: parent path to pickle file

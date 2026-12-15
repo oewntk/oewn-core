@@ -183,7 +183,7 @@ def load_core(home: str, base: bool = False, verbose: bool = False) -> WordnetMo
     return wn
 
 
-def load(home: str, extend: bool=True, resolve: bool=False, base: bool = False, verbose: bool = False) -> WordnetModel:
+def load(home: str, extend: bool=False, resolve: bool=False, base: bool = False, verbose: bool = False) -> WordnetModel:
     """
     Load from YAML
     :param home: home dir for YAML *.yaml file
