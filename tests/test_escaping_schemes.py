@@ -16,8 +16,8 @@ from tests.model import wn
 from tests.utils import collect_entries_for_escapes, is_valid_xsd_id, generate_legacy_senseid_from_sensekey, generate_senseid_from_sensekey
 
 
-def generate_senseids(some_entries, limit=3) -> Generator[Tuple[str, str, str], None, None]:
-    """ Produces senseids for comparison"""
+def generate_sense_ids(some_entries, limit=3) -> Generator[Tuple[str, str, str], None, None]:
+    """ Produces sense ids for comparison"""
     for i, e in enumerate(some_entries):
         for s in e.senses:
             sk, senseid, unesc_sk = generate_senseid_from_sensekey(s.id)
@@ -32,7 +32,7 @@ class EscapeSchemesTestCase(unittest.TestCase):
     def test_compare_escape_schemes_on_random_samples(self) -> None:
         print('\nCOMPARE ESCAPE SCHEMES (RANDOM SELECTION)')
         some_entries = random.sample(wn.entries, min(len(wn.entries), 5))
-        for sk, senseid, legacy_senseid in generate_senseids(some_entries, self.limit):
+        for sk, senseid, legacy_senseid in generate_sense_ids(some_entries, self.limit):
             print(f'\t{sk}')
             print(f'\t\t--now--> {senseid}')
             print(f'\t\t--leg--> {legacy_senseid}')
@@ -45,7 +45,7 @@ class EscapeSchemesTestCase(unittest.TestCase):
             if v:
                 print(f'{k}')
                 some_entries = random.sample(r[k], min(len(r[k]), 5))
-                for sk, senseid, legacy_senseid in generate_senseids(some_entries, self.limit):
+                for sk, senseid, legacy_senseid in generate_sense_ids(some_entries, self.limit):
                     print(f'\t{sk}')
                     print(f'\t\t--now--> {senseid}')
                     print(f'\t\t--leg--> {legacy_senseid}')
@@ -58,7 +58,7 @@ class EscapeSchemesTestCase(unittest.TestCase):
             if v:
                 print(f'{k}')
                 some_entries = random.sample(r[k], min(len(r[k]), 5))
-                for sk, senseid, legacy_senseid in generate_senseids(some_entries, self.limit):
+                for sk, senseid, legacy_senseid in generate_sense_ids(some_entries, self.limit):
                     print(f'\t{sk} --senseid--> {senseid}')
                     self.assertTrue(is_valid_xml_id(senseid), f'{sk} --senseid--> {senseid}')
                     self.assertTrue(is_valid_xsd_id(senseid), f'{sk} --senseid--> {senseid}')
