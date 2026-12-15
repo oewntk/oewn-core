@@ -7,4 +7,4 @@
 
 # https://pypi.org/
 
-.venv/bin/python3 -m twine upload --verbose check dist/*
+.venv/bin/python3 -m twine check dist/*
