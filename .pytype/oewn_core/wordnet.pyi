@@ -2,7 +2,7 @@ from _typeshed import Incomplete
 
 from collections import defaultdict
 from enum import StrEnum, Enum
-from typing import Any, Optional, Tuple, List, Dict, Generator
+from typing import Any, Optional, Tuple, List, Dict, Generator, Union
 from oewn_core.ids import is_sense_key, is_synset_id
 
 
@@ -97,7 +97,7 @@ class Sense:
         other_inverses: Dict[OtherType, OtherType]
         other_type: bool
         relation_type: str
-        resolved_target: Sense | None
+        resolved_target: Sense | Synset | None
         target: str
 
         def __init__(self, target: Incomplete, relation_type: Incomplete, other_type: Incomplete = False) -> None: ...
@@ -175,7 +175,7 @@ class Synset:
 
         inverses: Dict[Type, Type]
         relation_type: str
-        resolved_target: Synset | None
+        resolved_target: Sense | Synset | None
         target: str
 
         def __init__(self, target: Incomplete, relation_type: Incomplete) -> None: ...
@@ -272,6 +272,12 @@ class WordnetModel:
     def extend_sense_relations(self, sense: Sense) -> None: ...
 
     def extend_synset_relations(self, synset: Synset) -> None: ...
+
+    def resolve_target(self, target: str) -> Sense | Synset: ...
+
+    def resolve_target_as_synset(self, target: str) -> Synset: ...
+
+    def resolve_target_as_sense(self, target: str) -> Sense: ...
 
     def resolve(self) -> None: ...
 
