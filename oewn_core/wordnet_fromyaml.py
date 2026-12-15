@@ -223,9 +223,10 @@ def main() -> WordnetModel:
     arg_parser = argparse.ArgumentParser(description="load from yaml")
     arg_parser.add_argument('in_dir', type=str, help='from-dir')
     arg_parser.add_argument('--base', action='store_true', default=False, help='base')
+    arg_parser.add_argument('--resolve', action='store_true', default=False, help='resolve')
     arg_parser.add_argument('--verbose', action='store_true', default=False, help='verbose')
     args = arg_parser.parse_args()
-    return load(args.in_dir, base = args.base, verbose = args.verbose)
+    return load(args.in_dir, base = args.base, resolve = args.resolve, verbose = args.verbose)
 
 
 if __name__ == '__main__':
