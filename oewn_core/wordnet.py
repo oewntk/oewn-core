@@ -387,7 +387,7 @@ class WordnetModel:
         self.member_resolver: Dict[Tuple[str, str], Entry] = {}  # key is (lemma,synsetid)
 
         # state
-        extended = False
+        self.extended = False
 
     def __str__(self) -> str:
         return f"Wordnet '{self.id}'"
@@ -459,7 +459,7 @@ class WordnetModel:
             self.extend_synset_relations(ss)
         for s in self.senses:
             self.extend_sense_relations(s)
-        extended = True
+        self.extended = True
 
     def extend_sense_relations(self, sense: Sense) -> None:
         """

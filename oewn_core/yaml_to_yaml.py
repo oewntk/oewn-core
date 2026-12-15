@@ -32,6 +32,7 @@ def main() -> None:
     args = arg_parser.parse_args()
 
     wn = load(args.in_dir, verbose=args.verbose)
+    print(f"model relations are extended: {wn.extended}")
     save(wn, args.out_dir, verbose=args.verbose)
 
 

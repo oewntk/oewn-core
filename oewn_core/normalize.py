@@ -22,7 +22,8 @@ import yaml
 def normalize(home: str, verbose: bool = False) -> None:
     """
     Normalize
-    :param home home dir
+    :param home src dir
+    :param verbose verbose mode
     """
     if verbose:
         print(f'normalizing YAML in {home}')

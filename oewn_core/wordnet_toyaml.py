@@ -328,6 +328,7 @@ def save(wn: WordnetModel, home: str, verbose: Optional[bool] = False) -> None:
     Persist model to YAML *.yaml
     :param wn: model
     :param home: home dir for persist files
+    :param verbose: verbose mode
     """
     if verbose: print(f'saving to YAML {home}')
     save_entries(wn, home, verbose=verbose)

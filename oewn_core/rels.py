@@ -46,70 +46,69 @@ class SynsetRelType(StrEnum):
 
     def accepts_pos(self) -> Optional[str]:
         if self == SynsetRelType.Also:
-            return 'nvars'
+            return 'nevars'
         elif self == SynsetRelType.Attribute:
-            return 'nas'
+            return 'neas'
         elif self == SynsetRelType.Causes:
             return 'v'
         elif self == SynsetRelType.DomainRegion:
-            return 'nvars'
+            return 'nevars'
         elif self == SynsetRelType.DomainTopic:
-            return 'nvars'
+            return 'nevars'
         elif self == SynsetRelType.Exemplifies:
-            return 'nvars'
+            return 'nevars'
         elif self == SynsetRelType.Entails:
             return 'v'
         elif self == SynsetRelType.HasDomainRegion:
-            return 'nvars'
+            return 'nevars'
         elif self == SynsetRelType.HasDomainTopic:
-            return 'nvars'
+            return 'nevars'
         elif self == SynsetRelType.IsExemplifiedBy:
-            return 'nvars'
+            return 'nevars'
         elif self == SynsetRelType.HoloLocation:
-            return 'n'
+            return 'ne'
         elif self == SynsetRelType.HoloMember:
-            return 'n'
+            return 'ne'
         elif self == SynsetRelType.HoloPart:
-            return 'n'
+            return 'ne'
         elif self == SynsetRelType.HoloPortion:
-            return 'n'
+            return 'ne'
         elif self == SynsetRelType.HoloSubstance:
-            return 'n'
+            return 'ne'
         elif self == SynsetRelType.Holonym:
-            return 'n'
+            return 'ne'
         elif self == SynsetRelType.Hypernym:
-            return 'nv'
+            return 'nev'
         elif self == SynsetRelType.Hyponym:
-            return 'nv'
+            return 'nev'
         elif self == SynsetRelType.InstanceHypernym:
-            return 'n'
+            return 'ne'
         elif self == SynsetRelType.InstanceHyponym:
-            return 'n'
+            return 'ne'
         elif self == SynsetRelType.IsCausedBy:
             return 'v'
         elif self == SynsetRelType.IsEntailedBy:
             return 'v'
         elif self == SynsetRelType.MeroLocation:
-            return 'n'
+            return 'ne'
         elif self == SynsetRelType.MeroMember:
-            return 'n'
+            return 'ne'
         elif self == SynsetRelType.MeroPart:
-            return 'n'
+            return 'ne'
         elif self == SynsetRelType.MeroPortion:
-            return 'n'
+            return 'ne'
         elif self == SynsetRelType.MeroSubstance:
-            return 'n'
+            return 'ne'
         elif self == SynsetRelType.Meronym:
-            return 'n'
+            return 'ne'
         elif self == SynsetRelType.Similar:
             return 'vas'
         elif self == SynsetRelType.Feminine:
-            return 'n'
+            return 'ne'
         elif self == SynsetRelType.Masculine:
-            return 'n'
+            return 'ne'
         elif self == SynsetRelType.Other:
-            return 'nvars'
-        return None
+            return 'nevars'
 
     def inverse(self) -> Optional[SynsetRelType]:
         if self == SynsetRelType.Also:
@@ -316,7 +315,6 @@ class SenseRelType(StrEnum):
             return 'nv'
         elif self == SenseRelType.Vehicle:
             return 'nv'
-        return None
 
     # Get the inverse of the relation, for relations that are not directly stored
     def inverse(self) -> Optional[SenseRelType]:

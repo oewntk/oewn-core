@@ -197,7 +197,7 @@ def handle_orphans(synsets: List[Synset],
                 key = (member, pos, None)
                 existing = entry_resolver.get(key)
                 entry = existing if existing is not None else Entry(member, pos, None)
-                sense_idx = 0 if entry.senses is None else len(entry.senses)
+                sense_idx = len(entry.senses)
                 sk = make_sensekey(member, pos, synset.lex_name, sense_idx)
                 sense = Sense(sk, entry, synset.id)
                 entry.senses.append(sense)
