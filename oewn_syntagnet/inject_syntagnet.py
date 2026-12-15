@@ -105,6 +105,7 @@ def load_and_inject(in_dir: str, syntagnet: str, pickled: Optional[str] = None) 
             return load(in_dir, resolve=True)
 
     wn = get_model()
+    wn.resolve()
     count, fails = inject_syntagnet_to_model(wn, syntagnet)
     print(f'{count} collocations {fails} fails', file=sys.stderr)
     return wn
