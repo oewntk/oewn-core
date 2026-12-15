@@ -327,7 +327,6 @@ ignored_symmetric_sense_relations: Set[Sense.Relation.Type] = {
     Sense.Relation.Type.HAS_DOMAIN_REGION,
     Sense.Relation.Type.HAS_DOMAIN_TOPIC,
     Sense.Relation.Type.IS_EXEMPLIFIED_BY,
-    Sense.Relation.Type.PERTAINYM,
 }
 
 
