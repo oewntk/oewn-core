@@ -31,81 +31,77 @@ def make_sensekeys(wn: WordnetModel) -> Set[str]:
     return sensekeys
 
 
-def inject_syntagnet_to_model(wn: WordnetModel, syntagnet: str, two_ways: bool = True) -> Tuple[int, int]:
+def inject_syntagnet_to_model(wn: WordnetModel, syntagnet: str, two_ways: bool = True) -> Tuple[int, int, int]:
     """
     WordNet inject SyntagNet as relations
     :param wn: model
     :param syntagnet: path to SyntagNet YAML data
     :param two_ways: whether to add inverse relations also
-    :return: count of additions and failures
+    :return: count of additions source failures and dest failures
     """
     count = 0
     with open(syntagnet, encoding='utf-8') as inp:
-        fails = 0
+        source_fails = 0
+        dest_fails = 0
         y: Dict[str, Any] = yaml.load(inp, Loader=yaml.CLoader)
         for sk1, collocations_y in y.items():
             # print(f'{sk} {collocations_y}')
-            if sk1 in wn.sense_resolver:
-                sense1 = wn.sense_resolver[sk1]
-                # print(f'{sense1.id}')
-                for sk2 in collocations_y["collocation"]:
-                    if sk2 in wn.sense_resolver:
-                        sense2 = wn.sense_resolver[sk2]
-                        # print(f'\t{sense1.id}')
-
-                        # type
-                        t = Sense.Relation.Type.COLLOCATION
-
-                        # add to sense 1
-                        # if sense1.relations is None:
-                        #    sense1.relations = []
-
-                        # print(f"add {sk1}-{t}->{sk2}")
-                        sense1.relations.append(Sense.Relation(sk2, t))
-                        count += 1
-
-                        if two_ways:
-                            # add to sense 2
-                            #if sense2.relations is None:
-                            #    sense2.relations = []
-
-                            # print(f"add {sk2}-{t}->{sk1}")
-                            sense2.relations.append(Sense.Relation(sk1, t))
-                            count += 1
-                else:
-                    print(f'{sk2} target not resolvable in collocation {sk1}-{sk2}', file=sys.stderr)
-                    fails += 1
-
-            else:
+            sense1 = wn.sense_resolver.get(sk1)
+            if sense1 is None:
                 print(f'{sk1} source not resolvable in collocation for {sk1}', file=sys.stderr)
-                fails += 1
+                source_fails += 1
+                continue
+
+            for sk2 in collocations_y["collocation"]:
+                sense2 = wn.sense_resolver.get(sk2)
+                if sense2 is None:
+                    print(f'{sk2} target not resolvable in collocation {sk1}-{sk2}', file=sys.stderr)
+                    dest_fails += 1
+                    continue
+
+                # type
+                t = Sense.Relation.Type.COLLOCATION
+
+                # print(f"add {sk1}-{t}->{sk2}")
+                sense1.relations.append(Sense.Relation(sk2, t))
+                count += 1
+
+                if two_ways:
+                    # print(f"add {sk2}-{t}->{sk1}")
+                    sense2.relations.append(Sense.Relation(sk1, t))
+                    count += 1
+
+                    # sort relations
+                    sense2.relations = list(sorted(set(sense2.relations), key=lambda r: (r.relation_type, r.target)))
+
+            # sort relations
             sense1.relations = list(sorted(set(sense1.relations), key=lambda r: (r.relation_type, r.target)))
-            if two_ways:
-                sense2.relations = list(sorted(set(sense2.relations), key=lambda r: (r.relation_type, r.target)))
 
-    return count, fails
+    return count, source_fails, dest_fails
 
 
-def load_and_inject(in_dir: str, syntagnet: str, pickled: Optional[str] = None) -> WordnetModel:
+def load_and_inject(in_dir: str, syntagnet: str, base: bool = False, pickled: Optional[str] = None, verbose: bool=False) -> WordnetModel:
     """
     Load Wordnet and SyntagNet from YAML, inject sn into wn
     :param in_dir: home dir for YAML or pickled model file(s)
     :param syntagnet: path to SyntagNet YAML data
+    :param base: base option
     :param pickled: whether to use pickled model
+    :param verbose: verbose mode
     :return: Syntagnet-augmented model
     """
 
     def get_model() -> WordnetModel:
         if pickled:
             from oewn_core.deserialize import load
-            return load(in_dir, file=pickled)
+            return load(in_dir, file=pickled, verbose=verbose)
         else:
             from oewn_core.wordnet_fromyaml import load
-            return load(in_dir, resolve=True)
+            return load(in_dir, base=base, resolve=True, verbose=verbose)
 
     wn = get_model()
-    count, fails = inject_syntagnet_to_model(wn, syntagnet)
-    print(f'{count} collocations {fails} fails', file=sys.stderr)
+    count, source_fails, dest_fails = inject_syntagnet_to_model(wn, syntagnet)
+    print(f'{count} collocations, {source_fails} src fails, {dest_fails} dest fails', file=sys.stderr)
     return wn
 
 
@@ -121,8 +117,12 @@ def main() -> None:
     arg_parser.add_argument('out_dir', type=str, help='to-dir')
     arg_parser.add_argument('syntagnet', type=str, help='collocations')
     arg_parser.add_argument('pickled', type=str, nargs='?', default=None, help='from-pickle')
+    arg_parser.add_argument('--base', action='store_true', default=False, help='base')
+    arg_parser.add_argument('--verbose', action='store_true', default=False, help='verbose')
     args = arg_parser.parse_args()
-    wn = load_and_inject(args.in_dir, args.syntagnet, args.pickled if args.pickle else None)
+    if args.pickle and args.base:
+        raise ValueError("--pickle and --base are mutually exclusive")
+    wn = load_and_inject(args.in_dir, args.syntagnet, base=args.base, pickled=args.pickled if args.pickle else None, verbose=args.verbose)
     save(wn, args.out_dir)
 
 

@@ -6,8 +6,8 @@ lex:
   pos-discriminant:
     sense:
       - collocation:
-        - sensekey2a
-        - sensekey2b
+        - sensekey 2a
+        - sensekey 2b
         ...
         id: sensekey1
 
@@ -57,7 +57,7 @@ def sense_relations_to_yaml(sense: Sense) -> List[str]:
 def sense_to_yaml(sense: Sense) -> Optional[Dict[str, Any]]:
     """
     Build YAML dictionary for a sense
-    :param sense: sense
+    :param sense: target sense
     :return: YAML dictionary or None if sense has no collocation
     """
 
@@ -71,7 +71,7 @@ def sense_to_yaml(sense: Sense) -> Optional[Dict[str, Any]]:
 def entry_to_yaml(entry: Entry) -> Optional[Dict[str, Any]]:
     """
     Build YAML dictionary for a lexical entry
-    :param entry: lexical entry
+    :param entry: target lexical entry
     :return: YAML dictionary
     """
     yss = [ys for s in entry.senses if (ys := sense_to_yaml(s)) is not None]

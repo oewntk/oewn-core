@@ -9,7 +9,7 @@ Author: Bernard Bou <1313ou@gmail.com> for rewrite and revamp
 
 import argparse
 
-from oewn_core.wordnet import WordnetModel
+from oewn_core.wordnet import WordnetModel, Synset, Sense
 
 
 def browse(wn: WordnetModel) -> None:
@@ -22,10 +22,16 @@ def browse(wn: WordnetModel) -> None:
         print(f'\t{s} -> {ss.members} {ss.definitions}')
         for ssr in ss.relations:
             assert ssr.resolved_target
-            print(f'\t\t{ssr} {ssr.resolved_target.members} {ssr.resolved_target.definitions}')
+            if ssr.resolved_target is Synset:
+                print(f'\t\t{ssr} {ssr.resolved_target.members} {ssr.resolved_target.definitions}')
+            elif ssr.resolved_target is Sense:
+                print(f'\t\t{ssr} {ssr.resolved_target.id} {ssr.resolved_target.synsetid}')
         for sr in s.relations:
             assert sr.resolved_target
-            print(f'\t\t{sr} {sr.resolved_target}')
+            if sr.resolved_target is Synset:
+                print(f'\t\t{sr} {sr.resolved_target.members} {sr.resolved_target.definitions}')
+            elif sr.resolved_target is Sense:
+                print(f'\t\t{sr} {sr.resolved_target.id} {sr.resolved_target.synsetid}')
 
 
 def main() -> None:

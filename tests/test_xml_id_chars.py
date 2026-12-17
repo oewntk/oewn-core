@@ -63,7 +63,7 @@ class XMLIDCharsTestCase(unittest.TestCase):
     def test_ascii_diacritics_range(self) -> None:
         print('\nWITH DIACRITICS')
         for c in 'ñéèàâç汉':
-            start = is_valid_xml_id_char(c) is not None
+            start = is_valid_xml_id_char(c) is True
             mid = xml_id_char1_re.match(c) is not None
             print(f'{c} {ord(c):X} {" start" if start else ""} {"mid" if mid else ""}')
             self.assertTrue(is_valid_xml_id_char(c))

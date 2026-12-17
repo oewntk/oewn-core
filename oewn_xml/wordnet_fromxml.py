@@ -100,6 +100,8 @@ class SAXParser(ContentHandler):
             self.synset.wikidata = attrs.get('dc:subject')
             self.synset.source = attrs.get('dc:source')
         elif name == 'Lemma':
+            if self.entry is None:
+                raise ValueError("Encountered Lemma outside LexicalEntry")
             self.entry.lemma = attrs['writtenForm']
             self.entry.pos = attrs['partOfSpeech']
         elif name == 'Form':
@@ -232,7 +234,7 @@ def load_core(wordnet_file) -> WordnetModel:
         return sax_parser.get_parsed()
 
 
-def load(home: str, extend: bool = True, resolve: bool = False, verbose: bool = False) -> WordnetModel:
+def load(home: str, extend: bool = False, resolve: bool = False, verbose: bool = False) -> WordnetModel:
     if verbose:
         print(f'loading from XML in {home}')
     wn: WordnetModel = load_core(home)

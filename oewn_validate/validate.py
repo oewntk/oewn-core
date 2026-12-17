@@ -16,6 +16,7 @@ import sys
 from collections import Counter
 from typing import Dict, Pattern, Tuple
 
+from oewn_core.ids import is_synset_id, is_sense_key
 from oewn_core.wordnet import Entry, Synset, Sense, PartOfSpeech, WordnetModel
 
 do_not_break_on_error: bool = False
@@ -48,7 +49,7 @@ valid_head: str = f'[^ %]*'
 
 valid_sense_id: Pattern = re.compile(fr'^{valid_lemma}%([0-9]):[0-9]{{2}}:[0-9]{{2}}:{valid_head}:[0-9]{{0,2}}$')
 
-valid_synset_id: Pattern = re.compile('^[0-9]{8}-([nvars])$')
+valid_synset_id: Pattern = re.compile('^[0-9]{8}-([nvarse])$')
 
 
 def check_valid_id(any_id: str) -> None:
@@ -77,6 +78,8 @@ def check_valid_sense_id_for_target(sense_id: str, target_id: str) -> None:
     assert m2 is not None
     g2 = m2.group(1)
     pos2 = PartOfSpeech(g2)
+    if pos2 == PartOfSpeech.NAME:
+        pos2 = PartOfSpeech.NOUN
     if pos != pos2:
         warn(f'{target_id} target of {sense_id} is not well-formed')
 
@@ -129,10 +132,33 @@ lex_file_nums: Dict[str, int] = {
     "verb.stative": 42,
     "verb.weather": 43,
     "adj.ppl": 44,
-    "contrib.colloq": 50,
-    "contrib.plwn": 51}
+    'adv.contrast': 2,
+    'adv.degree': 2,
+    'adv.domain': 2,
+    'adv.focus': 2,
+    'adv.frequency': 2,
+    'adv.manner': 2,
+    'adv.spatial': 2,
+    'adv.speaker_oriented': 2,
+    'adv.temporal': 2,
+    'name.act': 4,
+    'name.animal': 5,
+    'name.artifact': 6,
+    'name.cognition': 9,
+    'name.communication': 10,
+    'name.event': 11,
+    'name.group': 14,
+    'name.location': 15,
+    'name.object': 17,
+    'name.person': 18,
+    'name.plant': 20,
+    'name.possession': 21,
+    'name.state': 26,
+    'name.time': 28,
+}
 
 ss_types: Dict[PartOfSpeech, int] = {
+    PartOfSpeech.NAME: 1,
     PartOfSpeech.NOUN: 1,
     PartOfSpeech.VERB: 2,
     PartOfSpeech.ADJECTIVE: 3,
@@ -171,10 +197,10 @@ def extract_lex_id(sense_key: str) -> int:
 def get_head_word(wn: WordnetModel, sense: Sense) -> Tuple[str, str] | None:
     synset = wn.synset_resolver[sense.synsetid]
     similars = [r for r in synset.relations if
-                Synset.Relation.Type(r.relation_type) == Synset.Relation.Type.SIMILAR and
-                # ignore satellites in non-Princeton sets
-                not r.target.startswith("9") and
-                not r.target.startswith("8")]
+        Synset.Relation.Type(r.relation_type) == Synset.Relation.Type.SIMILAR and
+        # ignore satellites in non-Princeton sets
+        not r.target.startswith("9") and
+        not r.target.startswith("8")]
     if len(similars) == 1:
         target_id = similars[0].target
         target = wn.synset_resolver[target_id]
@@ -224,9 +250,10 @@ def check_symmetry_synset(wn: WordnetModel, synset: Synset) -> None:
         t = Synset.Relation.Type(r.relation_type)
         if t in Synset.Relation.inverses:
             t2 = Synset.Relation.inverses[t]
-            synset2 = wn.synset_resolver[r.target]
-            if not any(r for r in synset2.relations if r.target == synset.id and Synset.Relation.Type(r.relation_type) == t2):
-                warn(f'No symmetric relation for {synset.id} ={r.relation_type}=> {synset2.id}')
+            if is_synset_id(r.target):
+                synset2 = wn.synset_resolver[r.target]
+                if not any(r for r in synset2.relations if r.target == synset.id and Synset.Relation.Type(r.relation_type) == t2):
+                    warn(f'No symmetric relation for {synset.id} ={r.relation_type}=> {synset2.id}')
 
 
 def check_symmetry_sense(wn: WordnetModel, sense: Sense) -> None:
@@ -235,12 +262,10 @@ def check_symmetry_sense(wn: WordnetModel, sense: Sense) -> None:
             t = Sense.Relation.Type(r.relation_type)
             if t in Sense.Relation.inverses:
                 t2 = Sense.Relation.inverses[t]
-                sense2 = wn.sense_resolver[r.target]
-                if not any(r for r in sense2.relations if
-                           r.target == sense.id and
-                           not r.other_type and
-                           Sense.Relation.Type(r.relation_type) == t2):
-                    warn(f'No symmetric relation for {sense.id} ={r.relation_type}=> {sense2.id}')
+                if is_sense_key(r.target):
+                    sense2 = wn.sense_resolver[r.target]
+                    if not any(r for r in sense2.relations if r.target == sense.id and not r.other_type and Sense.Relation.Type(r.relation_type) == t2):
+                        warn(f'No symmetric relation for {sense.id} ={r.relation_type}=> {sense2.id}')
 
 
 def check_symmetry(wn: WordnetModel) -> None:
@@ -261,8 +286,8 @@ def check_transitive_synset(wn: WordnetModel, synset: Synset) -> None:
                     if any(r for r in synset.relations if
                            r.target == r2.target and Synset.Relation.Type(r.relation_type) == Synset.Relation.Type.HYPERNYM):
                         trans = next(r for r in synset.relations if
-                                     r.target == r2.target and
-                                     Synset.Relation.Type(r.relation_type) == Synset.Relation.Type.HYPERNYM)
+                                r.target == r2.target and
+                                Synset.Relation.Type(r.relation_type) == Synset.Relation.Type.HYPERNYM)
                         warn(f'Transitive error for {synset.id} => {synset2.id} => {r2.target} with {synset.id} => {trans.target}')
 
 
@@ -370,6 +395,18 @@ def check_sense_relations(wn: WordnetModel, sense: Sense) -> None:
 
     # Iterate
     for r in sense.relations:
+        _ = Sense.Relation.Type(r.relation_type) if not r.other_type else Sense.Relation.OtherType(r.relation_type)
+        # resolve target
+        try:
+            if is_synset_id(r.target):
+                _ = wn.synset_resolver[r.target]
+            elif is_sense_key(r.target):
+                _ = wn.sense_resolver[r.target]
+            else:
+                raise ValueError(f'Illegal target {r.target} in sense relation {r} of {synset}')
+        except KeyError as _:
+            warn(f'{synset.id} refers to nonexistent sense relation target {r.target}')
+        # pertainym
         if not r.other_type and Sense.Relation.Type(r.relation_type) == Sense.Relation.Type.PERTAINYM:
             if not equal_pos(pos, PartOfSpeech.ADJECTIVE) and not equal_pos(pos, PartOfSpeech.ADVERB):
                 warn(f'Pertainym {r.target} of {sense.id} should be between adjectives')
@@ -410,21 +447,30 @@ def check_members(wn: WordnetModel, synset: Synset) -> None:
 
 def check_synset_relations(wn: WordnetModel, synset: Synset) -> None:
     pos = PartOfSpeech(synset.pos)
-
+    if pos == PartOfSpeech.NAME:
+        pos = PartOfSpeech.NOUN
     # Iterate
     for r in synset.relations:
         t = Synset.Relation.Type(r.relation_type)
         # resolve target
         try:
-            target = wn.synset_resolver[r.target]
-            # cross-pos hypernym
-            if t == Synset.Relation.Type.HYPERNYM and not equal_pos(pos, PartOfSpeech(target.pos)):
-                warn(f'Cross-part-of-speech hypernym {synset.id} => {r.target}')
+            if is_synset_id(r.target):
+                target: Synset = wn.synset_resolver[r.target]
+                # cross-pos hypernym
+                pos2 = PartOfSpeech(target.pos)
+                if pos2 == PartOfSpeech.NAME:
+                    pos2 = PartOfSpeech.NOUN
+                if t == Synset.Relation.Type.HYPERNYM and not equal_pos(pos, pos2):
+                    warn(f'Cross-part-of-speech hypernym {synset.id} => {r.target}')
+            elif is_sense_key(r.target):
+                _: Sense = wn.sense_resolver[r.target]
+            else:
+                raise ValueError(f'Illegal target {r.target} in synset relation {r} of {synset}')
             # no synset antonym
             if t == Synset.Relation.Type.ANTONYM:
                 warn(f'Antonymy should be at the sense level {synset.id} => {r.target}')
         except KeyError as _:
-            warn(f'{synset.id} refers to nonexistent synset {r.target}')
+            warn(f'{synset.id} refers to nonexistent synset relation target {r.target}')
 
     # Duplicates
     sorted_relations = sorted(synset.relations, key=lambda _: (_.target, _.relation_type))
@@ -460,8 +506,8 @@ def check_synset_relations(wn: WordnetModel, synset: Synset) -> None:
     top = "00001740-n"
     if pos == PartOfSpeech.NOUN:
         hypernyms = [r for r in synset.relations if
-                     Synset.Relation.Type(r.relation_type) == Synset.Relation.Type.HYPERNYM or
-                     Synset.Relation.Type(r.relation_type) == Synset.Relation.Type.INSTANCE_HYPERNYM]
+            Synset.Relation.Type(r.relation_type) == Synset.Relation.Type.HYPERNYM or
+            Synset.Relation.Type(r.relation_type) == Synset.Relation.Type.INSTANCE_HYPERNYM]
         if not hypernyms and synset.id != top:
             warn(f'Noun synset {synset.id} has no hypernym')
 
@@ -537,9 +583,11 @@ if __name__ == "__main__":
     arg_parser.add_argument('pickled', type=str, nargs='?', default='oewn.pickle', help='from-pickle')
     arg_parser.add_argument('--do_not_break_on_error', action='store_true', default=False, help='do not break on error')
     arg_parser.add_argument('--skip_symmetry', action='store_true', default=False, help='drop symmetry tests')
+    arg_parser.add_argument('--verbose', action='store_true', default=False, help='verbose')
     args: argparse.Namespace = arg_parser.parse_args()
     do_not_break_on_error: bool = args.do_not_break_on_error
     skip_symmetry: bool = args.skip_symmetry
+    verbose: bool = args.verbose
 
 
     def get_wn() -> WordnetModel:
@@ -547,7 +595,7 @@ if __name__ == "__main__":
             from oewn_core.deserialize import load as pickle_load
             return pickle_load(args.in_dir, args.pickled)  # , extend=True
         from oewn_core.wordnet_fromyaml import load as yaml_load
-        return yaml_load(args.in_dir)  # , extend=True
+        return yaml_load(args.in_dir, verbose=verbose)  # , extend=True
 
 
     _wn: WordnetModel = get_wn()

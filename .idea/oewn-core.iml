@@ -12,18 +12,15 @@
       <excludeFolder url="file://$MODULE_DIR$/data-in" />
       <excludeFolder url="file://$MODULE_DIR$/data-out" />
       <excludeFolder url="file://$MODULE_DIR$/data-yaml-out" />
-      <excludeFolder url="file://$MODULE_DIR$/data1-xml-in" />
       <excludeFolder url="file://$MODULE_DIR$/data1-xml-out" />
       <excludeFolder url="file://$MODULE_DIR$/upstream" />
       <excludeFolder url="file://$MODULE_DIR$/data-pickle" />
       <excludeFolder url="file://$MODULE_DIR$/validate-xml" />
       <excludeFolder url="file://$MODULE_DIR$/validate-xml/dtd" />
       <excludeFolder url="file://$MODULE_DIR$/images" />
-      <excludeFolder url="file://$MODULE_DIR$/.pytype" />
       <excludeFolder url="file://$MODULE_DIR$/build" />
       <excludeFolder url="file://$MODULE_DIR$/dist" />
       <excludeFolder url="file://$MODULE_DIR$/oewn_core.egg-info" />
-      <excludeFolder url="file://$MODULE_DIR$/data-x" />
       <excludeFolder url="file://$MODULE_DIR$/data-in-test" />
       <excludeFolder url="file://$MODULE_DIR$/data-out-augmented" />
       <excludeFolder url="file://$MODULE_DIR$/data-out-test" />
@@ -32,7 +29,13 @@
       <excludeFolder url="file://$MODULE_DIR$/data-in-plus" />
       <excludeFolder url="file://$MODULE_DIR$/data-out-tweaked" />
       <excludeFolder url="file://$MODULE_DIR$/data-out-plus" />
-      <excludeFolder url="file://$MODULE_DIR$/data-pr" />
+      <excludeFolder url="file://$MODULE_DIR$/data-pr_adv" />
+      <excludeFolder url="file://$MODULE_DIR$/data-pr_adv0" />
+      <excludeFolder url="file://$MODULE_DIR$/data-pr_rel" />
+      <excludeFolder url="file://$MODULE_DIR$/data-in-xml" />
+      <excludeFolder url="file://$MODULE_DIR$/data-out-xml" />
+      <excludeFolder url="file://$MODULE_DIR$/data-in-syntagnet" />
+      <excludeFolder url="file://$MODULE_DIR$/data-out-syntagnet" />
     </content>
     <orderEntry type="jdk" jdkName="$MODULE_DIR$/.venv" jdkType="Python SDK" />
     <orderEntry type="sourceFolder" forTests="false" />

@@ -168,6 +168,8 @@ def make_sensekey(lemma: str, pos: str, lex_name: str, idx: int) -> str:
             return 4
         elif t == 's':
             return 5
+        elif t == 'e':
+            return 1
         else:
             raise Exception(t)
 
@@ -191,11 +193,11 @@ def handle_orphans(synsets: List[Synset],
     for synset in synsets:
         for member in synset.members:
             if (member, synset.id) not in member_resolver:
-                pos = synset.nvar
+                pos = synset.nvare
                 key = (member, pos, None)
                 existing = entry_resolver.get(key)
                 entry = existing if existing is not None else Entry(member, pos, None)
-                sense_idx = 0 if entry.senses is None else len(entry.senses)
+                sense_idx = len(entry.senses)
                 sk = make_sensekey(member, pos, synset.lex_name, sense_idx)
                 sense = Sense(sk, entry, synset.id)
                 entry.senses.append(sense)
